@@ -1,8 +1,18 @@
 # 工具接口（8.2）
 
-双轨交付在task.delivery中指定outputs为dual；copy_format默认full，只有用户明确要精简才填compact。full按完整模板复制，每镜独立六项音效；相对时序也用独立的“——【镜头标题】”行分镜。双轨的compile同时提交text（制片主稿）与model_ready_prompt（本段直投稿），显式时码使用同一组timing_nodes标题。分集装订：episode命令读取按剧情排序的运行文件路径JSON数组（相对清单所在目录），例如 python scripts/workflow.py episode manifest.json --out episode.json。首段含完整共用页；共用页重复时须一致，装订后只保留一份全集资产，model_ready_prompts按唯一片段编号取独立文本。局改后旧直投稿失效，重新编译完整片段，不拿单事件补丁直接生成。
+默认采用单轨直投交付（轻量门禁 `outputs` 默认 `["direct"]`，每镜独立 `【声音】` 单段声景；相对时序也用独立的“——【镜头标题】”行分镜）。仅用户明确要求分集双轨时，在 `task.delivery` 中指定 `outputs` 为 `dual`（`copy_format` 默认 `full`，明确压缩才填 `compact`），双轨的 `compile` 同时提交 `text`（制片主稿）与 `model_ready_prompt`（本段直投稿），显式时码使用同一组 `timing_nodes` 标题。分集装订：`episode` 命令读取按剧情排序的运行文件路径 JSON 数组（相对清单所在目录），例如 `python scripts/workflow.py episode manifest.json --out episode.json`。首段含完整共用页；共用页重复时须一致，装订后只保留一份全集资产，`model_ready_prompts` 按唯一片段编号取独立文本。局改后旧直投稿失效，重新编译完整片段，不拿单事件补丁直接生成。
 
 Python 3，无第三方运行依赖。输入只读，--out写新版本，不能覆盖输入。语义识别、设计和复核由模型完成，程序不调用模型服务。
+
+## 终稿 0.2 秒硬质检（日常单段与整集多段默认）
+
+单段完整提示词、补镜头与整集并行各段成稿后，直接调用 `scripts/lint_prompt.py` 对正文做 0.2 秒自动化硬质检（无需走 8 站 JSON 接力）：
+
+```text
+python scripts/lint_prompt.py prompt.txt --duration 25 --dialogue "必需原台词"
+```
+
+支持从标准输入读取（`prompt_file` 传 `-`），可选 `--allow-bgm`（用户明确要求配乐时）与 `--relative`（无显式秒数模式）。脚本自动校验模板大块、每项资产独占一行且无 `@图1` 纯数字编号、逐镜起止秒数无缝闭合、每镜独立 `【声音】`、无粉色大象否定词、默认无配乐底线、无后台词或占位符泄漏、原台词不漏句，并对超过 6 秒或 20 秒以上过少镜数发出预警。返回退出码 `0` 且 `ok: true` 才可放行；结构校验不等同视频生成成片验收。
 
 ## 单段交稿
 
@@ -19,7 +29,7 @@ python scripts/workflow.py deliver checked-run.json --out checked-text.json
 
 - 剧本部在常规源文映射之外交 `design`（事件 ID → 可拍因果与固定首尾）。资产、动作、表演、特效按同样的事件设计形状只交本专业的成果。
 - 摄影站先从当前上下文取 `camera_source` 原样与 `view_plan` 运行下节 `storyboard-plan`，再排 `design` 镜头列表。提交常规事件 `design`，另带 `camera_plan:{view_plan,plan_receipt,design}`。该回执绑定摄影的实际前序输入。新镜头未定前不打开声音站。
-- 声音站交常规事件 `design` 和 `shot_audio`：键是摄影已定的镜头标题，每镜值为六个单行字符串字段：动作层、特效层、环境层、同步节点、主次变化、跨镜承接。编译逐字承接已定的取景词组、运动与六项声音（仅授权精简直投有声音例外），不是再做一次设计。
+- 声音站交常规事件 `design` 和 `shot_audio`：键是摄影已定的镜头标题，默认单轨值为 `{"声音": "单段可听声景"}`；仅显式要求六栏时值为六个单行字符串字段（动作层、特效层、环境层、同步节点、主次变化、跨镜承接）。编译逐字承接已定的取景词组、运动与声音设计（仅授权精简直投有声音例外），不是再做一次设计。
 - 复核阶段在常规覆盖外提交 `camera_review`。以 `continuity` 核最后事件末态，并对照每个 `beat:<id>`、`shot:1` 等逐镜及 `cut:1` 等切口；已排到六秒的镜另核 `hold:<镜号>`，不是时长上限。每项有 `status:"met"`、实际理由和各份正文的 `evidence`。证据键为 `master`／`direct`，逐镜和末态填短引句；beat 内填 `{"shot:2":"关联镜画面引句"}`；cut 内填 `{"out":"上一镜末画面","in":"下一镜起画面"}`；hold 内填依次出现且不同的 `{"first":"早处画面","last":"后处画面"}`。声音栏不能替代画面。缺口填 `status:"unmet"`、`return_to`、`reason`；或直接走 `repair`，不交虚假证据。
 
 当前部门缺件时先补它；上游需改才 `repair`，保留之前已经通过的站和旧运行文件。只有 `deliver` 返回的指定正文可交，不附检查和接力记录。阻断时不生成交稿；不拿 `light-deliver` 的临时卡跳过接力。程序核结构、回执及真实引文，拍法收益仍由复核判断。历史旧档按原合同可读；本轮新完整提示词走部门接力。

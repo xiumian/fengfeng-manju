@@ -57,15 +57,31 @@ def shot_audio_details(text):
     for heading, lines in parts:
         if heading in result:
             raise ValueError('duplicate shot audio heading: '+heading)
-        if lines.count('【音效】') != 1:
+        six_blocks = [i for i, line in enumerate(lines) if line == '【音效】']
+        single_blocks = [i for i, line in enumerate(lines) if line.startswith('【声音】')]
+        if len(six_blocks) + len(single_blocks) != 1:
             raise ValueError(heading+' needs one shot audio block')
-        body = lines[lines.index('【音效】')+1:]
-        result[heading] = {}
-        for label in AUDIO_FIELDS:
-            hits = [line for line in body if re.match('^'+label+r'\s*[：:]',line)]
-            if len(hits) != 1 or not re.split('[：:]',hits[0],maxsplit=1)[1].strip():
-                raise ValueError(heading+' missing or duplicate audio field: '+label)
-            result[heading][label] = re.split('[：:]',hits[0],maxsplit=1)[1].strip()
+        if single_blocks:
+            idx = single_blocks[0]
+            first = lines[idx][len('【声音】'):].lstrip('：: ').strip()
+            rest = []
+            for line in lines[idx+1:]:
+                if line.startswith('【'):
+                    break
+                if line:
+                    rest.append(line)
+            content = '\n'.join([p for p in (first, *rest) if p]).strip()
+            if not content:
+                raise ValueError(heading+' missing audio content: 声音')
+            result[heading] = {'声音': content}
+        else:
+            body = lines[six_blocks[0]+1:]
+            result[heading] = {}
+            for label in AUDIO_FIELDS:
+                hits = [line for line in body if re.match('^'+label+r'\s*[：:]',line)]
+                if len(hits) != 1 or not re.split('[：:]',hits[0],maxsplit=1)[1].strip():
+                    raise ValueError(heading+' missing or duplicate audio field: '+label)
+                result[heading][label] = re.split('[：:]',hits[0],maxsplit=1)[1].strip()
     return result
 
 

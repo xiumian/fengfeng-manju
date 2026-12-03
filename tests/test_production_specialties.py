@@ -91,7 +91,7 @@ class ProductionSpecialties(unittest.TestCase):
                       for p in (ROOT / BASE / key).rglob('*') if p.is_file()}
             self.assertEqual({'guide.md', f'references/{detail}'}, actual)
         self.assertFalse((ROOT / BASE / 'source-map.json').exists())
-        for library, count in (('招式特效库', 128), ('打斗编排库', 36)):
+        for library, count in (('招式特效库', 168), ('打斗编排库', 66)):
             raw = (ROOT / 'references' / library / '检索索引.json').read_text(encoding='utf-8-sig')
             self.assertEqual(count, len(json.loads(raw)['entries']))
 

@@ -216,7 +216,7 @@ def light_source(card):
             and all(text_value(k) and not k.startswith(('shot:', 'beat:', 'cut:', 'hold:')) and text_value(v)
                     for k, v in requirements.items()), 'source', 'source requirements are missing or invalid')
     duration, timing = source.get('duration'), source.get('timing', 'relative')
-    outputs = source.get('outputs', ['master', 'direct'])
+    outputs = source.get('outputs', ['direct'])
     copy_format = source.get('copy_format', 'full')
     dialogues = source.get('dialogues')
     board = outputs == ['storyboard']
@@ -274,7 +274,7 @@ def prompt_camera_plan(card, source=None):
 def prompt_passages(card, source, plan):
     """Check that compiling did not change the previously decided shot plan."""
     duration = source.get('duration')
-    outputs = source.get('outputs', ['master', 'direct'])
+    outputs = source.get('outputs', ['direct'])
     copy_format = source.get('copy_format', 'full')
     drafts = card.get('drafts')
     expected_drafts = set(outputs) | ({'master'} if copy_format == 'compact' else set())
@@ -299,7 +299,7 @@ def prompt_passages(card, source, plan):
                     raise ValueError('declared segment duration differs from the locked duration')
             shot_bodies[name] = {}
             for index, (_, lines) in enumerate(blocks, 1):
-                end = next((i for i, line in enumerate(lines) if line.startswith(('【台词】', '【音效】'))), len(lines))
+                end = next((i for i, line in enumerate(lines) if line.startswith(('【台词】', '【声音】', '【音效】'))), len(lines))
                 shot_bodies[name][f'shot:{index}'] = '\n'.join(lines[:end])
         except ValueError as error:
             raise DeliveryBlocked('compile', f'{name}: {error}') from error
@@ -312,7 +312,7 @@ def prompt_passages(card, source, plan):
 def light_deliver(card):
     source = light_source(card)
     requirements = source['requirements']
-    outputs = source.get('outputs', ['master', 'direct'])
+    outputs = source.get('outputs', ['direct'])
     if outputs == ['storyboard']:
         return storyboard_deliver(card, requirements, source['dialogues'],
                                   source.get('duration'), source.get('timing', 'relative'))

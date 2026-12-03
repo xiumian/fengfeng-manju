@@ -1,3 +1,94 @@
+# v9.7.0 — 新增 0.2 秒终稿硬质检 `lint_prompt.py` 与整集多段并行规范（2026-11-30）
+
+- 授权记录：`authorization={explicit:true,user_request:"可以"}`（承接用户确认“0.2 秒自动安检脚本 + 整集多段并行”解决整集跑脚本耗时过长问题）。
+- **新增 0.2 秒终稿硬质检工具（[`scripts/lint_prompt.py`](scripts/lint_prompt.py)）**：纯 Python 3 零依赖，对单轨直投完整提示词执行一次性快速硬检（模板大块完整性、每项资产独占一行且禁 `@图1`、逐镜起止秒数无缝闭合、每镜独立 `【声音】`、防粉色大象否定词、默认无配乐底线、禁后台词与占位符泄漏、原台词原句核验），并对 >6 秒打包长镜或 20 秒以上过少镜数输出预警；同步新增单元测试 [`tests/test_lint_prompt.py`](tests/test_lint_prompt.py)。
+- **整集多段并行与路由升级（[`SKILL.md`](SKILL.md)、[`references/routing.md`](references/routing.md)、[`references/tool-interface.md`](references/tool-interface.md)）**：日常单段与整集多段默认采用「实读核心规则直写 + 0.2 秒 `lint_prompt.py` 硬质检 + 静音看镜头」；整集 ≥2 段采用「主控统一锁底 → 多段并行生成 → 每段过 `lint_prompt.py` → 主控跨段核对首尾」提速；保留原 8 站 `scripts/workflow.py` 全部门接力及 8.2 数据合同向后兼容。
+- **版本同步与验证**：升级版本元数据至 `v9.7.0`（`SKILL.md`、`scripts/workflow.py`、`版本信息.json`）；运行全量自动化单测（含新增 `test_lint_prompt.py`）与 `check_layered_package.py` 通过（结构与契约校验，不等同模型实测成片验收）。
+
+# v9.6.4 — 日常单段改默认免脚本高质直出，消除多站 CLI 长时间卡顿（2026-11-30）
+
+- 授权记录：`authorization={explicit:true,user_request:"可以"}`（承接用户新开对话实测 `v9.6.3` 单段优化卡在多站 CLI 摄影交接耗时 11 分钟的反馈）。
+- **快慢分流调优（[`SKILL.md`](SKILL.md)、[`references/routing.md`](references/routing.md)）**：将日常单段分镜、单段完整视频提示词与短补镜头默认调整为**免脚本高质直出**（不再强制单段跑 8 站 `scripts/workflow.py` JSON 接力），同时保留并锁死后三条硬红线（必实读 `shot-rhythm-planning.md` / `modules/camera.md` / `modules/assets.md` 与 `move-vfx-design.md`、实图逐项核地标、剧本先闭环与单镜细切、交付前静音看镜头）；仅长篇多集工程、可续跑存档或用户明确指令“跑脚本门禁”时才启动全站 `workflow.py` CLI 接力。
+- **版本同步与验证**：升级版本元数据至 `v9.6.4`（`SKILL.md`、`scripts/workflow.py`、`版本信息.json`），保持 `video-prompt-template.txt` 哈希锁与 8.2 数据合同不变；运行全量自动化单测与 `check_layered_package.py` 校验通过（结构与契约校验，不等同实际成片验收）。
+
+# v9.6.3 — 前置出稿四条硬红线与实图核对防跳步加固（2026-11-30）
+
+- 授权记录：`authorization={explicit:true,user_request:"你优化一下skil"}`（承接用户指出模型偶发不走 Skill 流程与深层规则漏读问题）。
+- **入口红线前置（[`SKILL.md`](SKILL.md)）**：新增置顶「出稿四条硬红线」，将最易因深层跳转而漏读的四条铁律直接钉在入口前部——① 门禁不自降级（明晰脚本门禁与免脚本手工线边界，禁止模型自我合理化偷懒跳过）；② 先读全再动笔（出分镜/提示词必实读 `shot-rhythm-planning.md` 与 `modules/camera.md`，并在路由速查表显式补齐链接）；③ 实图逐项核地标与外观；④ 剧本先闭环、排镜按动作节点与视觉爆点细切防“大锅饭长镜”。
+- **调度路线红线收口（[`references/routing.md`](references/routing.md)）**：在「三档启动」补齐脚本门禁 vs 授权免脚本极速线的清晰边界，明确走免脚本线时仍须实读摄影/单镜/资产核心规则并明示未跑脚本门禁。
+- **实图核对加固（[`references/modules/assets.md`](references/modules/assets.md)）**：将用户对话直接上传的参考图/首帧图纳入逐项核图范围，明文禁止用旧剧本泛化场景词覆盖实图真实地标、禁止忽略双视角设定图朝向及偷绑未提供占位图。
+- **版本同步与验证**：升级版本元数据至 `v9.6.3`（`SKILL.md`、`scripts/workflow.py`、`版本信息.json`），保持 `video-prompt-template.txt` 哈希锁与 8.2 数据合同不变；运行全量自动化单测与 `check_layered_package.py`（结构、链接、规则视图与导出门禁校验，不等同跨模型实测成片验收）。
+
+# v9.6.2 — 参考素材绑定改为每项资产独占一行（2026-11-27）
+
+- 授权记录：`authorization={explicit:true,user_request:"把skill里面的改了"}`（承接用户前一句「给他写成一个资产换一行」）。
+- 模板与规则同步：更新 [`references/video-prompt-template.txt`](references/video-prompt-template.txt)、[`references/model-delivery.md`](references/model-delivery.md)、[`SKILL.md`](SKILL.md) 与 [`examples/sd-single-track-combat-v9.5.txt`](examples/sd-single-track-combat-v9.5.txt)，规定 `【参考素材绑定】` 中每项参考资产独占一行书写，保持语义化名称标注不变。
+- 测试与版本同步：更新 `tests/test_layering.py` 模板哈希锁与版本元数据（`v9.6.2`）。
+
+# v9.6.0 — 爆款特效反推沉淀与大片景别骤跳升级（2026-11-26）
+
+- 授权记录：用户要求从两个特效打斗参考成片中反推学习并由助手决策沉淀进技能；保持 SD 单轨默认交付、模板哈希锁与 8.2 运行合同不动。
+- **招式特效库扩至 23 类 168 条（v3.2）**：新增 `references/招式特效库/23_爆款巨构与高燃视觉原型.md`（`VFX-2301`–`VFX-2308`：套刃漩涡蓄能、横向暴聚凝刃、正交双面星芒法阵、立体巨型弯月斩、过肩星芒多束聚爆、音爆球壳双龙光锥、晶簇巨剑下压碎岩龙卷、渗光预警与浮岩通天柱），同步重建双索引、更新 `export_text_rules.py` 导出白名单与检索单测；全部标为 `adaptation_unverified`。
+- **沉淀炸裂特效与色彩纪律**：`references/vfx-techniques.md` 新增「高燃视觉炸裂 5 条硬构造」（硬几何主形、局部动态蓄能、双色高纯度对撞+暗部压深、空气音爆球壳/建筑剪影/水洼倒影尺度实证、多形态递进不重样）；`references/lighting-color-design.md` 补充阵营双色色彩纪律；`impact-frame/references/frame-construction.md` 新增「异色破格撕裂重音」冲击帧类型。
+- **大片级景别骤跳与构图升级**：`references/modules/camera.md` 补齐「极近微距静拍打断疯打（刃映瞳孔/巨爪擦顶/铁板桥避剑/水洼落地）」「贴束伴飞 → 90° 垂直上帝俯拍劈殿」「前景漆黑建筑剪影压百米极远大景」「过肩越法阵透视锁敌与环境渗光回头预告二阶段」。
+- 验证：全量自动化单测、`check_layered_package.py` 与新增 23 类检索冒烟测试全部通过（结构与检索契约校验，不等同模型实测成片验收）。
+
+# v9.5.1 — 单轨口径扫尾与 SD 高燃实战范例补齐（2026-11-25）
+
+- 授权记录：用户确认「先修复吧」；统一收齐残留旧口径并补充新版标杆示范。
+- 口径扫尾：同步更新 `README-先看.md`、`references/prompt-backstage-checks.md`、`references/routing.md`、`references/tool-interface.md` 与 `references/modules/compile.md` 中残留的双轨/六项音效旧提法，全部对齐“默认 SD 单轨 + 每镜 `【声音】` 单段声景，显式要求时兼容双轨/六栏”。
+- 新增标杆示范：新增 `examples/sd-single-track-combat-v9.5.txt`（15 秒 9:16 国风科幻 3D 单轨高燃完整样板），完整示范 `@图` 职责绑定、三段自发光亮度梯度、竖屏纵深错层、吃劲顿挫、高速三锚点与环境滞后、机位速度差、瞬时黑白负片冲击帧与复原、单段 `【声音】` 声景及段尾悬念钩子；同步在 `modules/compile.md` 加入按需查阅指引。
+- 验证：全量自动化单测、`check_layered_package.py` 与新范例门禁解析校验全部通过（结构与契约校验，不等同 Seedance 成片实测验收）。
+
+# v9.5.0 — SD 系列单轨高信噪比交付与模板升级（2026-11-25）
+
+- 授权记录：用户明确确认主打 Seedance（SD）系列并要求「改成单轨」；保留 8.2 数据合同、160/66 双库结构及对显式双轨/六栏【音效】的向后兼容。
+- **默认改为单轨交付**：[`SKILL.md`](SKILL.md)、[`references/model-delivery.md`](references/model-delivery.md)、[`references/routing.md`](references/routing.md) 与 `scripts/workflow_gate.py` 默认输出 **1 份**高信噪比、可直接粘贴进 Seedance 2.0/2.5 的完整直投提示词（`outputs` 默认 `['direct']`）；仅用户明确要求双轨或后期分轨六栏表时才启用双轨或六栏。
+- **重构 [`references/video-prompt-template.txt`](references/video-prompt-template.txt)**：
+  - 新增 `【参考素材绑定】〔纯文生删除〕` 适配 `@图1/@视频1/@音频1` 多模态参考职责；
+  - 精简头部冗余制片元信息（删去 `【片段编号】【本片段场景】【本片段角色】【本片段音色】【本片段道具】【本片段目标】`），删去 6 行“避免畸形/穿模/乱码/游戏界面”负面清单，改为正向 `【画面底线约束】` + 极简适用禁项（如 `无字幕，无水印`）；
+  - 逐镜声音默认改为单段可听声景 `【声音】`（严禁写“无新增××声”或提及本镜未出场物件名，防止粉色大象效应误画）；
+  - 段尾续镜标题改为纯画面 `【高位定场延续】`，移除“仅供抽帧，成片剪除”等非画面剪辑操作词。
+- **门禁脚本与单测同步**：`scripts/workflow_delivery.py` 与 `scripts/workflow.py` 原生校验单轨 `【声音】` 并向后兼容显式六栏 `【音效】`；更新 `test_layering.py` 模板哈希锁与 `test_layered_sound.py`、`test_delivery_gate.py`，新增单轨 SD 声景回归单测。
+- 验证：全量自动化单测与 `check_layered_package.py` 通过（结构、门禁与 5 文件导出校验，不等同生成视频实测验收）。
+
+# v9.4.0 — 电影级摄影语法重构与 AI 运镜防崩坏规范（2026-11-25）
+
+- 授权记录：用户明确确认升级摄影模块；保持 `video-prompt-template.txt`、8.2 运行合同与 160/66 双库结构不动。
+- 重构 [`references/modules/camera.md`](references/modules/camera.md)：合并清理内部三处重复段落与碎片节，在不丢弃任何既有锚点与审核约束的前提下，系统补齐五大电影级摄影武器库：
+  1. **构图几何与借光张力**：中心对称压迫、荷兰微倾（8°–15°）、框中框困局、极简负空间、前景锋刃虚焦反差，以及顺世界光源的逆光轮廓剪影、体积光束切景与冷暖前后景分层。
+  2. **焦段透视情绪语言**：20–24 mm 贴地广角近拍强透视冲击与巨体压顶、40–55 mm 双保接点、85–135 mm 长焦纵深压缩窒息感。
+  3. **标志电影级运镜与临场感**：45°–120° 低位弧绕推近、贴物伴飞急推、骤推眼神/击点、低起急升全景揭示、手持呼吸微晃与极短主观 POV。
+  4. **画幅方位锁点与轴线规范**：明确每镜画左/画右与推进方向继承，规范 180° 轴线与重建条件。
+  5. **AI 视频模型运镜防崩坏 4 条红线**：单镜限 1 种主运镜、环绕限 45°–120° 弧绕防背面崩脸、甩镜必带起落幅清晰对象、群战与大特效慎用极致浅景深。
+- 验证：全量自动化单测与 `check_layered_package.py` 通过（活动链接、规则视图、5 文件导出门禁与版本一致；不等同成片实测验收）。
+
+# v9.3.0 — 打斗速度呈现、中文质感、漫剧钩子与全库提纯（2026-11-25）
+
+- 授权记录：用户明确确认「全量优化」；继续保持 `video-prompt-template.txt`、8.2 运行合同与 160/66 双库结构不动。
+- **P0 打斗速度逻辑与中文成句质感**：`modules/action.md` 与 `realistic-fight/references/choreography.md` 补强正常速下的动作内部变速（蓄—爆—吃劲顿挫—急刹）、疏—密—骤静—爆呼吸拍点、高速三锚点与环境滞后响应、轻快 vs 重装速度质感对照及 AI 高速防抽搐/防穿模纠错；`modules/compile.md` 补齐中文视频提示词前中后权重语序、短句分拍与去报告腔/翻译腔对照。
+- **P1 漫剧叙事张力与对白秒数尺**：`narrative-event-design.md` 新增条件选用的开局前 3 秒强钩子、压—蓄—爆—余威爽感反差与段尾悬念断帧；`dialogue-relationship-design.md` 新增中文口语时长估算尺（常规 3.5–4.5 字/秒、急促 5–6 字/秒、停顿 0.4–0.8 秒、切口边距 0.2–0.3 秒）与古风/都市/二次元机甲题材语感。
+- **P2 竖屏构图、转场与机位速度差**：`modules/camera.md` 补齐 9:16 竖屏前后纵深错层与上下高差构图法则、前景遮挡切/形状匹配切/同向动势跨镜接力转场语法，以及固定擦镜掠过/滞后急追/迎面急退急停的机位速度差与视差标尺。
+- **P3 拼贴清理与提纯**：移除 `art-style-material-design.md` 与 `modules/performance.md` 中的历史空标题叠加并合并重复段落；将 `modules/validate.md` 上半篇重叠防御性条文收束为四大高信噪比核查条目。
+- 验证：全量自动化单测与 `check_layered_package.py` 通过（文本规则、视图切片与导出门禁校验，不等同视频成片实测验收）。
+
+# v9.2.0 — 招式特效库与打斗编排库全量扩充（2026-11-25）
+
+- 授权记录：用户明确确认「全加上」；未改动 `video-prompt-template.txt` 与 8.2 运行合同，单次检索仍保持按需加载最多 2 类全文。
+- 招式特效库由 18 类 128 条扩充至 **22 类 160 条**（+32 条，版本 `3.1`）：新增 `19_机甲武装与能量兵器.md`、`20_故障异能与赛博干扰.md`、`21_暗影血煞与毒蚀.md`、`22_符箓法器与音律重兵.md`，每条均含独立机制、应对分支、环境终态、原创正文片段与纠错，统一标为 `adaptation_unverified`。
+- 打斗编排库由 9 类 36 条扩充至 **12 类 66 条**（+30 条，版本 `2.1`）：原有 9 类每类补强 2 条高频桥段（+18 条），并新增 `10_拔刀双刃与高速连斩.md`、`11_重装巨体与机甲对撞.md`、`12_贴地闪避与立体借力.md`（+12 条）。
+- 同步重建双库 `检索索引.json` 与 `索引.md`，更新调用规则、来源记录、`vfx-fight/guide.md` 与 `scripts/export_text_rules.py` 导出白名单正则。
+- 验证：全量自动化单测与 `check_layered_package.py` 通过（结构、检索与导出依赖校验，不等同生成视频实测验收）。
+
+# v9.1.1 — 特效专项补强与规则库瘦身（2026-11-25）
+
+- 授权记录：用户明确要求「全部优化一下」；未改动 `video-prompt-template.txt`、8.2 运行合同与 128/36 条库数量结构。
+- 冲击帧专项（`impact-frame/guide.md`、`frame-construction.md`）新增「风格化色彩分离（按剧情条件选用）」对照表（瞬时黑白负片高反差、套色错位与颗粒虚边、亮光色阶剥离）及恢复边界，并补入面状爆发中既有悬粒被冲击前沿径向推开减速的表达；不承诺精确毫秒抽帧。
+- 特效专项与粒子方法（`vfx-fight/references/effect-profiles.md`、`vfx-techniques.md`）补齐自发光三段亮度梯度（高光内核 → 主色过渡层 → 低亮度收边，不污染主体五官与背景）、余辉分层衰减、寒冰/冷雾空气析晶与下沉、热浪空气折射畸变、冷电高频明灭与冲击前沿径向推开既有微粒。
+- 招式特效库 18 个分类页与打斗编排库 9 个分类页完成重复样板上移瘦身，共通参数、交接与证据说明集中至各分类页首，单条仅保留差异化设计与精简证据码（合计精简约 1.8 万字符，降低上下文占用）。
+- `SKILL.md` 新增 6 行任务路由速查表；`modules/vfx.md`、`visual-impact-design.md` 按单一事实源精简跨文件重复红线；`招式特效库/调用规则.md` 补充多角色多元素并存时的全局/逐镜分工说明。
+- 验证：全量自动化单测与 `check_layered_package.py` 通过（文本与交接结构校验，不等同生成视频实测验收）。
+
 # v9.1.0 — 全流程部门接力（2026-11-24）
 
 - 统一三档的来源锁定、视听分镜、正文编译、交稿复核；轻量档不建工程，但必须按任务实读摄影方法，复核不通过先退回责任工序。

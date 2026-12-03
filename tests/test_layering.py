@@ -156,18 +156,19 @@ class InstructionContracts(unittest.TestCase):
         self.assertEqual(rules[path], template)
         self.assertEqual(packet['receipt']['rules_hash'], w.fingerprint(packet['rules']))
         for heading in ['【项目名称】：[填写名称]', '━━━━━━━━━━ 全局设定 ━━━━━━━━━━',
-                        '━━━━━━━━━━ 场景与资产 ━━━━━━━━━━', '━━━━━━━━━━ 片段设定 ━━━━━━━━━━',
-                        '━━━━━━━━━━ 逐镜时间轴 ━━━━━━━━━━', '【台词】〔无则删除〕', '【音效】']:
+                        '【参考素材绑定】', '━━━━━━━━━━ 场景与资产 ━━━━━━━━━━',
+                        '━━━━━━━━━━ 片段设定 ━━━━━━━━━━', '━━━━━━━━━━ 逐镜时间轴 ━━━━━━━━━━',
+                        '【台词】〔无则删除〕', '【声音】']:
             self.assertIn(heading, template)
-        for backstage in ['动态元素复核', '完成检查']:
+        for backstage in ['动态元素复核', '完成检查', '仅供抽帧']:
             self.assertNotIn(backstage, template)
-        tail = template.split('【段尾交接镜｜仅供抽帧，成片剪除】', 1)
+        tail = template.split('【高位定场延续】', 1)
         self.assertEqual(len(tail), 2)
         for cue in ('否则整段删除', '默认约0.2秒', '固定地标', '不重新摆位'):
             self.assertIn(cue, tail[1])
         from workflow_delivery import timing_node_ranges
         first = '——0—14.8秒：【主戏】'
-        last = '——14.8—15秒：【段尾交接镜｜仅供抽帧，成片剪除】'
+        last = '——14.8—15秒：【高位定场延续】'
         shots = [{'heading': first, 'start': 0, 'end': 14.8},
                  {'heading': last, 'start': 14.8, 'end': 15}]
         self.assertEqual(len(timing_node_ranges(
@@ -180,16 +181,18 @@ class InstructionContracts(unittest.TestCase):
         template = (ROOT / 'references/video-prompt-template.txt').read_text(encoding='utf-8')
         global_part, timeline = template.split('━━━━━━━━━━ 逐镜时间轴 ━━━━━━━━━━', 1)
         self.assertEqual(hashlib.sha256(global_part.encode()).hexdigest(),
-                         'f9e3cab20d061f28e5b9ff6f020cb6f3d0d765395bddc0d407d6f520f72c3dc9')
+                         'eb63d01f5293ea86af0ae08f7219bdc2c2a1f0f5affb1c4a32a4d266f2fe170f')
+        self.assertIn('无背景音乐，无配乐', global_part)
+        self.assertIn('语义化名称标注', global_part)
+        self.assertIn('每项资产独占一行', global_part)
         for form in ['【摄影】', '【画面与动作】', '【镜间衔接】', '先以[身体动作',
                      '景别：', '运镜：', '发声设计：']:
             self.assertNotIn(form, timeline)
-        # Current explicit authorization restores audio subfields only.
-        visual, audio = timeline.split('【音效】', 1)
+        # Single-track SD template uses concise per-shot 【声音】 soundscape by default.
+        visual, audio = timeline.split('【声音】', 1)
         self.assertNotIn('同步节点：', visual)
-        self.assertIn('同步节点：', audio)
-        self.assertIn('动作层：', audio)
-        self.assertIn('连续画面描述', timeline)
+        self.assertIn('直接可听的真实声景', audio)
+        self.assertIn('连续中文画面描述', timeline)
         task = {'mode': 'prompt'}
         p = w.init(project(), task)
         for module in ['compile', 'validate']:

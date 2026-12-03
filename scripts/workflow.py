@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 MODES = {'prompt', 'revise', 'grid', 'edit_grid', 'workbench', 'discuss', 'maintain'}
 FEATURES = set(DESIGN) - {'camera'}
 CONTRACT_VERSION = '8.2'
-RULES_VERSION = '9.1.0'
+RULES_VERSION = '9.7.0'
 
 
 def require(ok, message):
@@ -270,13 +270,20 @@ def camera_card(project, w, compiled=None):
     return packet
 
 
+def valid_sound_block(block):
+    if not isinstance(block, dict):
+        return False
+    if set(block) == {'声音'}:
+        return isinstance(block['声音'], str) and bool(block['声音'].strip())
+    return (set(block) == set(AUDIO_FIELDS)
+            and all(isinstance(v, str) and v.strip() and '\n' not in v and '\r' not in v
+                    for v in block.values()))
+
+
 def check_sound_handoff(w, audio):
     headings = {shot['heading'] for shot in completed_payload(w, 'camera')['camera_plan']['design']}
-    if (not isinstance(audio, dict) or set(audio) != headings
-            or not all(isinstance(block, dict) and set(block) == set(AUDIO_FIELDS)
-                       and all(isinstance(v, str) and v.strip() and '\n' not in v and '\r' not in v
-                               for v in block.values()) for block in audio.values())):
-        raise DeliveryBlocked('sound', 'submit six actual sound fields for every approved camera shot')
+    if not isinstance(audio, dict) or set(audio) != headings or not all(valid_sound_block(b) for b in audio.values()):
+        raise DeliveryBlocked('sound', 'submit 【声音】 or six actual sound fields for every approved camera shot')
 
 
 def check_department_copy(project, w, compiled):

@@ -1,5 +1,5 @@
 {
-  "version": "3.0",
+  "version": "3.2",
   "entries": [
     {
       "id": "VFX-0101",
@@ -11,15 +11,15 @@
         "锐利",
         "透明"
       ],
-      "source_ids": [
-        "S1",
-        "S2"
-      ],
       "file": "01_剑气与御剑.md",
       "evidence_ids": [
         "B6"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": [
+        "S1",
+        "S2"
+      ]
     },
     {
       "id": "VFX-0102",
@@ -31,15 +31,15 @@
         "弧刃",
         "横扫"
       ],
-      "source_ids": [
-        "S1",
-        "S2"
-      ],
       "file": "01_剑气与御剑.md",
       "evidence_ids": [
         "B6"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": [
+        "S1",
+        "S2"
+      ]
     },
     {
       "id": "VFX-0103",
@@ -51,15 +51,15 @@
         "飞白",
         "黑白"
       ],
-      "source_ids": [
-        "S1",
-        "S2"
-      ],
       "file": "01_剑气与御剑.md",
       "evidence_ids": [
         "B6"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": [
+        "S1",
+        "S2"
+      ]
     },
     {
       "id": "VFX-0104",
@@ -71,15 +71,15 @@
         "电弧",
         "刃缘"
       ],
-      "source_ids": [
-        "S1",
-        "S2"
-      ],
       "file": "01_剑气与御剑.md",
       "evidence_ids": [
         "B6"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": [
+        "S1",
+        "S2"
+      ]
     },
     {
       "id": "VFX-0105",
@@ -91,15 +91,15 @@
         "巨刃",
         "开山"
       ],
-      "source_ids": [
-        "S1",
-        "S2"
-      ],
       "file": "01_剑气与御剑.md",
       "evidence_ids": [
         "B6"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": [
+        "S1",
+        "S2"
+      ]
     },
     {
       "id": "VFX-0106",
@@ -111,15 +111,15 @@
         "剑阵",
         "追踪"
       ],
-      "source_ids": [
-        "S1",
-        "S2"
-      ],
       "file": "01_剑气与御剑.md",
       "evidence_ids": [
         "B6"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": [
+        "S1",
+        "S2"
+      ]
     },
     {
       "id": "VFX-0201",
@@ -131,16 +131,16 @@
         "蓄力",
         "接触"
       ],
-      "source_ids": [
-        "S2",
-        "S6"
-      ],
       "file": "02_拳掌与气劲.md",
       "evidence_ids": [
         "B1",
         "B6"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": [
+        "S2",
+        "S6"
+      ]
     },
     {
       "id": "VFX-0202",
@@ -152,16 +152,16 @@
         "远程",
         "推力"
       ],
-      "source_ids": [
-        "S2",
-        "S6"
-      ],
       "file": "02_拳掌与气劲.md",
       "evidence_ids": [
         "B1",
         "B6"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": [
+        "S2",
+        "S6"
+      ]
     },
     {
       "id": "VFX-0203",
@@ -173,16 +173,16 @@
         "气球",
         "掌心"
       ],
-      "source_ids": [
-        "S2",
-        "S6"
-      ],
       "file": "02_拳掌与气劲.md",
       "evidence_ids": [
         "B1",
         "B6"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": [
+        "S2",
+        "S6"
+      ]
     },
     {
       "id": "VFX-0204",
@@ -194,16 +194,16 @@
         "拳劲",
         "龙头"
       ],
-      "source_ids": [
-        "S2",
-        "S6"
-      ],
       "file": "02_拳掌与气劲.md",
       "evidence_ids": [
         "B1",
         "B6"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": [
+        "S2",
+        "S6"
+      ]
     },
     {
       "id": "VFX-0205",
@@ -215,16 +215,16 @@
         "冲击",
         "裂纹"
       ],
-      "source_ids": [
-        "S2",
-        "S6"
-      ],
       "file": "02_拳掌与气劲.md",
       "evidence_ids": [
         "B1",
         "B6"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": [
+        "S2",
+        "S6"
+      ]
     },
     {
       "id": "VFX-0206",
@@ -236,16 +236,16 @@
         "圆环",
         "群体"
       ],
-      "source_ids": [
-        "S2",
-        "S6"
-      ],
       "file": "02_拳掌与气劲.md",
       "evidence_ids": [
         "B1",
         "B6"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": [
+        "S2",
+        "S6"
+      ]
     },
     {
       "id": "VFX-0301",
@@ -256,16 +256,16 @@
         "炎弹",
         "爆燃"
       ],
-      "source_ids": [
-        "S3",
-        "S7"
-      ],
       "file": "03_火焰与熔岩.md",
       "evidence_ids": [
         "B3",
         "B4"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": [
+        "S3",
+        "S7"
+      ]
     },
     {
       "id": "VFX-0302",
@@ -277,16 +277,16 @@
         "喷火",
         "火浪"
       ],
-      "source_ids": [
-        "S3",
-        "S7"
-      ],
       "file": "03_火焰与熔岩.md",
       "evidence_ids": [
         "B3",
         "B4"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": [
+        "S3",
+        "S7"
+      ]
     },
     {
       "id": "VFX-0303",
@@ -298,16 +298,16 @@
         "喷发",
         "阵地"
       ],
-      "source_ids": [
-        "S3",
-        "S7"
-      ],
       "file": "03_火焰与熔岩.md",
       "evidence_ids": [
         "B3",
         "B4"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": [
+        "S3",
+        "S7"
+      ]
     },
     {
       "id": "VFX-0304",
@@ -319,16 +319,16 @@
         "灼热",
         "飞弹"
       ],
-      "source_ids": [
-        "S3",
-        "S7"
-      ],
       "file": "03_火焰与熔岩.md",
       "evidence_ids": [
         "B3",
         "B4"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": [
+        "S3",
+        "S7"
+      ]
     },
     {
       "id": "VFX-0305",
@@ -340,16 +340,16 @@
         "附魔",
         "暗火"
       ],
-      "source_ids": [
-        "S3",
-        "S7"
-      ],
       "file": "03_火焰与熔岩.md",
       "evidence_ids": [
         "B3",
         "B4"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": [
+        "S3",
+        "S7"
+      ]
     },
     {
       "id": "VFX-0306",
@@ -361,16 +361,16 @@
         "天降",
         "火球"
       ],
-      "source_ids": [
-        "S3",
-        "S7"
-      ],
       "file": "03_火焰与熔岩.md",
       "evidence_ids": [
         "B3",
         "B4"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": [
+        "S3",
+        "S7"
+      ]
     },
     {
       "id": "VFX-0307",
@@ -381,13 +381,13 @@
         "持续喷射",
         "断供"
       ],
-      "source_ids": [],
       "file": "03_火焰与熔岩.md",
       "evidence_ids": [
         "B3",
         "B4"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
     },
     {
       "id": "VFX-0401",
@@ -399,16 +399,16 @@
         "透明",
         "切割"
       ],
-      "source_ids": [
-        "S4",
-        "S5"
-      ],
       "file": "04_水流与寒冰.md",
       "evidence_ids": [
         "B6",
         "B8"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": [
+        "S4",
+        "S5"
+      ]
     },
     {
       "id": "VFX-0402",
@@ -420,16 +420,16 @@
         "水柱",
         "穿透"
       ],
-      "source_ids": [
-        "S4",
-        "S5"
-      ],
       "file": "04_水流与寒冰.md",
       "evidence_ids": [
         "B6",
         "B8"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": [
+        "S4",
+        "S5"
+      ]
     },
     {
       "id": "VFX-0403",
@@ -441,16 +441,16 @@
         "洪流",
         "推进"
       ],
-      "source_ids": [
-        "S4",
-        "S5"
-      ],
       "file": "04_水流与寒冰.md",
       "evidence_ids": [
         "B6",
         "B8"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": [
+        "S4",
+        "S5"
+      ]
     },
     {
       "id": "VFX-0404",
@@ -462,16 +462,16 @@
         "寒冰",
         "穿刺"
       ],
-      "source_ids": [
-        "S4",
-        "S5"
-      ],
       "file": "04_水流与寒冰.md",
       "evidence_ids": [
         "B6",
         "B8"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": [
+        "S4",
+        "S5"
+      ]
     },
     {
       "id": "VFX-0405",
@@ -483,16 +483,16 @@
         "扩散",
         "范围"
       ],
-      "source_ids": [
-        "S4",
-        "S5"
-      ],
       "file": "04_水流与寒冰.md",
       "evidence_ids": [
         "B6",
         "B8"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": [
+        "S4",
+        "S5"
+      ]
     },
     {
       "id": "VFX-0406",
@@ -504,16 +504,16 @@
         "冷气",
         "隐匿"
       ],
-      "source_ids": [
-        "S4",
-        "S5"
-      ],
       "file": "04_水流与寒冰.md",
       "evidence_ids": [
         "B6",
         "B8"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": [
+        "S4",
+        "S5"
+      ]
     },
     {
       "id": "VFX-0407",
@@ -524,12 +524,12 @@
         "分流",
         "瀑帘"
       ],
-      "source_ids": [],
       "file": "04_水流与寒冰.md",
       "evidence_ids": [
         "B6"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
     },
     {
       "id": "VFX-0501",
@@ -541,17 +541,17 @@
         "雷电",
         "投射"
       ],
-      "source_ids": [
-        "S1",
-        "S6",
-        "S8"
-      ],
       "file": "05_雷电与风压.md",
       "evidence_ids": [
         "B5",
         "B6"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": [
+        "S1",
+        "S6",
+        "S8"
+      ]
     },
     {
       "id": "VFX-0502",
@@ -563,17 +563,17 @@
         "雷击",
         "垂直"
       ],
-      "source_ids": [
-        "S1",
-        "S6",
-        "S8"
-      ],
       "file": "05_雷电与风压.md",
       "evidence_ids": [
         "B5",
         "B6"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": [
+        "S1",
+        "S6",
+        "S8"
+      ]
     },
     {
       "id": "VFX-0503",
@@ -585,17 +585,17 @@
         "跳电",
         "多目标"
       ],
-      "source_ids": [
-        "S1",
-        "S6",
-        "S8"
-      ],
       "file": "05_雷电与风压.md",
       "evidence_ids": [
         "B5",
         "B6"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": [
+        "S1",
+        "S6",
+        "S8"
+      ]
     },
     {
       "id": "VFX-0504",
@@ -607,17 +607,17 @@
         "透明",
         "风切"
       ],
-      "source_ids": [
-        "S1",
-        "S6",
-        "S8"
-      ],
       "file": "05_雷电与风压.md",
       "evidence_ids": [
         "B5",
         "B6"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": [
+        "S1",
+        "S6",
+        "S8"
+      ]
     },
     {
       "id": "VFX-0505",
@@ -629,17 +629,17 @@
         "漩涡",
         "卷吸"
       ],
-      "source_ids": [
-        "S1",
-        "S6",
-        "S8"
-      ],
       "file": "05_雷电与风压.md",
       "evidence_ids": [
         "B5",
         "B6"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": [
+        "S1",
+        "S6",
+        "S8"
+      ]
     },
     {
       "id": "VFX-0506",
@@ -651,17 +651,17 @@
         "吼声",
         "震荡"
       ],
-      "source_ids": [
-        "S1",
-        "S6",
-        "S8"
-      ],
       "file": "05_雷电与风压.md",
       "evidence_ids": [
         "B5",
         "B6"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": [
+        "S1",
+        "S6",
+        "S8"
+      ]
     },
     {
       "id": "VFX-0507",
@@ -672,13 +672,13 @@
         "持续电流",
         "接点"
       ],
-      "source_ids": [],
       "file": "05_雷电与风压.md",
       "evidence_ids": [
         "B5",
         "B6"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
     },
     {
       "id": "VFX-0601",
@@ -690,17 +690,17 @@
         "石块",
         "投射"
       ],
-      "source_ids": [
-        "S2",
-        "S5",
-        "S9"
-      ],
       "file": "06_岩土与木系.md",
       "evidence_ids": [
         "B7",
         "B6"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": [
+        "S2",
+        "S5",
+        "S9"
+      ]
     },
     {
       "id": "VFX-0602",
@@ -712,17 +712,17 @@
         "突起",
         "地脉"
       ],
-      "source_ids": [
-        "S2",
-        "S5",
-        "S9"
-      ],
       "file": "06_岩土与木系.md",
       "evidence_ids": [
         "B7",
         "B6"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": [
+        "S2",
+        "S5",
+        "S9"
+      ]
     },
     {
       "id": "VFX-0603",
@@ -734,17 +734,17 @@
         "护体",
         "防御"
       ],
-      "source_ids": [
-        "S2",
-        "S5",
-        "S9"
-      ],
       "file": "06_岩土与木系.md",
       "evidence_ids": [
         "B7",
         "B6"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": [
+        "S2",
+        "S5",
+        "S9"
+      ]
     },
     {
       "id": "VFX-0604",
@@ -756,17 +756,17 @@
         "缠绕",
         "控制"
       ],
-      "source_ids": [
-        "S2",
-        "S5",
-        "S9"
-      ],
       "file": "06_岩土与木系.md",
       "evidence_ids": [
         "B7",
         "B6"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": [
+        "S2",
+        "S5",
+        "S9"
+      ]
     },
     {
       "id": "VFX-0605",
@@ -778,17 +778,17 @@
         "叶刃",
         "群射"
       ],
-      "source_ids": [
-        "S2",
-        "S5",
-        "S9"
-      ],
       "file": "06_岩土与木系.md",
       "evidence_ids": [
         "B7",
         "B6"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": [
+        "S2",
+        "S5",
+        "S9"
+      ]
     },
     {
       "id": "VFX-0606",
@@ -800,17 +800,17 @@
         "领域",
         "绽放"
       ],
-      "source_ids": [
-        "S2",
-        "S5",
-        "S9"
-      ],
       "file": "06_岩土与木系.md",
       "evidence_ids": [
         "B7",
         "B6"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": [
+        "S2",
+        "S5",
+        "S9"
+      ]
     },
     {
       "id": "VFX-0607",
@@ -822,12 +822,12 @@
         "瓦解",
         "残片"
       ],
-      "source_ids": [],
       "file": "06_岩土与木系.md",
       "evidence_ids": [
         "B7"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
     },
     {
       "id": "VFX-0701",
@@ -839,16 +839,16 @@
         "球形",
         "防御"
       ],
-      "source_ids": [
-        "S2",
-        "S4",
-        "S8"
-      ],
       "file": "07_护盾与阵法.md",
       "evidence_ids": [
         "B6"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": [
+        "S2",
+        "S4",
+        "S8"
+      ]
     },
     {
       "id": "VFX-0702",
@@ -860,16 +860,16 @@
         "六边形",
         "格挡"
       ],
-      "source_ids": [
-        "S2",
-        "S4",
-        "S8"
-      ],
       "file": "07_护盾与阵法.md",
       "evidence_ids": [
         "B6"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": [
+        "S2",
+        "S4",
+        "S8"
+      ]
     },
     {
       "id": "VFX-0703",
@@ -881,16 +881,16 @@
         "环绕",
         "围困"
       ],
-      "source_ids": [
-        "S2",
-        "S4",
-        "S8"
-      ],
       "file": "07_护盾与阵法.md",
       "evidence_ids": [
         "B6"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": [
+        "S2",
+        "S4",
+        "S8"
+      ]
     },
     {
       "id": "VFX-0704",
@@ -902,16 +902,16 @@
         "禁锢",
         "束缚"
       ],
-      "source_ids": [
-        "S2",
-        "S4",
-        "S8"
-      ],
       "file": "07_护盾与阵法.md",
       "evidence_ids": [
         "B6"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": [
+        "S2",
+        "S4",
+        "S8"
+      ]
     },
     {
       "id": "VFX-0705",
@@ -923,16 +923,16 @@
         "反弹",
         "镜面"
       ],
-      "source_ids": [
-        "S2",
-        "S4",
-        "S8"
-      ],
       "file": "07_护盾与阵法.md",
       "evidence_ids": [
         "B6"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": [
+        "S2",
+        "S4",
+        "S8"
+      ]
     },
     {
       "id": "VFX-0706",
@@ -944,16 +944,16 @@
         "阵域",
         "禁制"
       ],
-      "source_ids": [
-        "S2",
-        "S4",
-        "S8"
-      ],
       "file": "07_护盾与阵法.md",
       "evidence_ids": [
         "B6"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": [
+        "S2",
+        "S4",
+        "S8"
+      ]
     },
     {
       "id": "VFX-0707",
@@ -965,12 +965,12 @@
         "斜盾",
         "偏转"
       ],
-      "source_ids": [],
       "file": "07_护盾与阵法.md",
       "evidence_ids": [
         "B6"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
     },
     {
       "id": "VFX-0801",
@@ -982,15 +982,15 @@
         "远程",
         "能量"
       ],
-      "source_ids": [
-        "S2",
-        "自设计"
-      ],
       "file": "08_兽形与空间异象.md",
       "evidence_ids": [
         "B6"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": [
+        "S2",
+        "自设计"
+      ]
     },
     {
       "id": "VFX-0802",
@@ -1002,15 +1002,15 @@
         "焰翼",
         "掠过"
       ],
-      "source_ids": [
-        "S2",
-        "自设计"
-      ],
       "file": "08_兽形与空间异象.md",
       "evidence_ids": [
         "B6"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": [
+        "S2",
+        "自设计"
+      ]
     },
     {
       "id": "VFX-0803",
@@ -1022,15 +1022,15 @@
         "掌印",
         "镇压"
       ],
-      "source_ids": [
-        "S2",
-        "自设计"
-      ],
       "file": "08_兽形与空间异象.md",
       "evidence_ids": [
         "B6"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": [
+        "S2",
+        "自设计"
+      ]
     },
     {
       "id": "VFX-0804",
@@ -1042,15 +1042,15 @@
         "传送",
         "开门"
       ],
-      "source_ids": [
-        "S2",
-        "自设计"
-      ],
       "file": "08_兽形与空间异象.md",
       "evidence_ids": [
         "B6"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": [
+        "S2",
+        "自设计"
+      ]
     },
     {
       "id": "VFX-0805",
@@ -1062,15 +1062,15 @@
         "瞬步",
         "身法"
       ],
-      "source_ids": [
-        "S2",
-        "自设计"
-      ],
       "file": "08_兽形与空间异象.md",
       "evidence_ids": [
         "B6"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": [
+        "S2",
+        "自设计"
+      ]
     },
     {
       "id": "VFX-0806",
@@ -1082,15 +1082,15 @@
         "群射",
         "天降"
       ],
-      "source_ids": [
-        "S2",
-        "自设计"
-      ],
       "file": "08_兽形与空间异象.md",
       "evidence_ids": [
         "B6"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": [
+        "S2",
+        "自设计"
+      ]
     },
     {
       "id": "VFX-0807",
@@ -1102,12 +1102,12 @@
         "兽影",
         "护臂"
       ],
-      "source_ids": [],
       "file": "08_兽形与空间异象.md",
       "evidence_ids": [
         "B6"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
     },
     {
       "id": "VFX-0901",
@@ -1118,12 +1118,12 @@
         "遮蔽",
         "遮挡"
       ],
-      "source_ids": [],
       "file": "09_遮蔽幻象与时空.md",
       "evidence_ids": [
         "B4"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
     },
     {
       "id": "VFX-0902",
@@ -1134,12 +1134,12 @@
         "镜像",
         "假身"
       ],
-      "source_ids": [],
       "file": "09_遮蔽幻象与时空.md",
       "evidence_ids": [
         "B6"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
     },
     {
       "id": "VFX-0903",
@@ -1150,12 +1150,12 @@
         "折射",
         "透明人"
       ],
-      "source_ids": [],
       "file": "09_遮蔽幻象与时空.md",
       "evidence_ids": [
         "B6"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
     },
     {
       "id": "VFX-0904",
@@ -1166,12 +1166,12 @@
         "双门",
         "空间门"
       ],
-      "source_ids": [],
       "file": "09_遮蔽幻象与时空.md",
       "evidence_ids": [
         "B6"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
     },
     {
       "id": "VFX-0905",
@@ -1182,12 +1182,12 @@
         "失重",
         "漂浮"
       ],
-      "source_ids": [],
       "file": "09_遮蔽幻象与时空.md",
       "evidence_ids": [
         "B6"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
     },
     {
       "id": "VFX-0906",
@@ -1198,12 +1198,12 @@
         "减速",
         "时间场"
       ],
-      "source_ids": [],
       "file": "09_遮蔽幻象与时空.md",
       "evidence_ids": [
         "B6"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
     },
     {
       "id": "VFX-1001",
@@ -1214,12 +1214,12 @@
         "疗愈",
         "修复"
       ],
-      "source_ids": [],
       "file": "10_治疗强化与变身.md",
       "evidence_ids": [
         "B6"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
     },
     {
       "id": "VFX-1002",
@@ -1230,12 +1230,12 @@
         "增幅",
         "增益"
       ],
-      "source_ids": [],
       "file": "10_治疗强化与变身.md",
       "evidence_ids": [
         "B6"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
     },
     {
       "id": "VFX-1003",
@@ -1246,13 +1246,13 @@
         "展甲",
         "机械变身"
       ],
-      "source_ids": [],
       "file": "10_治疗强化与变身.md",
       "evidence_ids": [
         "B6",
         "B7"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
     },
     {
       "id": "VFX-1004",
@@ -1263,12 +1263,12 @@
         "能量化",
         "形态转换"
       ],
-      "source_ids": [],
       "file": "10_治疗强化与变身.md",
       "evidence_ids": [
         "B6"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
     },
     {
       "id": "VFX-1101",
@@ -1281,13 +1281,13 @@
         "归宗"
       ],
       "file": "11_万剑与兵器大阵.md",
-      "source_ids": [],
       "evidence_ids": [
         "B6",
         "P1",
         "P3"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
     },
     {
       "id": "VFX-1102",
@@ -1299,13 +1299,13 @@
         "俯落"
       ],
       "file": "11_万剑与兵器大阵.md",
-      "source_ids": [],
       "evidence_ids": [
         "B6",
         "P1",
         "P3"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
     },
     {
       "id": "VFX-1103",
@@ -1317,13 +1317,13 @@
         "剑群长龙"
       ],
       "file": "11_万剑与兵器大阵.md",
-      "source_ids": [],
       "evidence_ids": [
         "B6",
         "P1",
         "P3"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
     },
     {
       "id": "VFX-1104",
@@ -1335,13 +1335,13 @@
         "收剑"
       ],
       "file": "11_万剑与兵器大阵.md",
-      "source_ids": [],
       "evidence_ids": [
         "B6",
         "P1",
         "P3"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
     },
     {
       "id": "VFX-1105",
@@ -1353,13 +1353,13 @@
         "巨剑凝聚"
       ],
       "file": "11_万剑与兵器大阵.md",
-      "source_ids": [],
       "evidence_ids": [
         "B6",
         "P1",
         "P3"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
     },
     {
       "id": "VFX-1106",
@@ -1371,13 +1371,13 @@
         "周天剑阵"
       ],
       "file": "11_万剑与兵器大阵.md",
-      "source_ids": [],
       "evidence_ids": [
         "B6",
         "P1",
         "P3"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
     },
     {
       "id": "VFX-1107",
@@ -1389,13 +1389,13 @@
         "剑阵推进"
       ],
       "file": "11_万剑与兵器大阵.md",
-      "source_ids": [],
       "evidence_ids": [
         "B6",
         "P1",
         "P3"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
     },
     {
       "id": "VFX-1108",
@@ -1407,13 +1407,13 @@
         "兵刃重构"
       ],
       "file": "11_万剑与兵器大阵.md",
-      "source_ids": [],
       "evidence_ids": [
         "B6",
         "P1",
         "P3"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
     },
     {
       "id": "VFX-1201",
@@ -1426,11 +1426,11 @@
         "天地法相"
       ],
       "file": "12_法相与天地异象.md",
-      "source_ids": [],
       "evidence_ids": [
         "B6"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
     },
     {
       "id": "VFX-1202",
@@ -1442,11 +1442,11 @@
         "法身"
       ],
       "file": "12_法相与天地异象.md",
-      "source_ids": [],
       "evidence_ids": [
         "B6"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
     },
     {
       "id": "VFX-1203",
@@ -1459,11 +1459,11 @@
         "巨型手阵"
       ],
       "file": "12_法相与天地异象.md",
-      "source_ids": [],
       "evidence_ids": [
         "B6"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
     },
     {
       "id": "VFX-1204",
@@ -1475,11 +1475,11 @@
         "踏天"
       ],
       "file": "12_法相与天地异象.md",
-      "source_ids": [],
       "evidence_ids": [
         "B6"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
     },
     {
       "id": "VFX-1205",
@@ -1492,11 +1492,11 @@
         "巨相支撑"
       ],
       "file": "12_法相与天地异象.md",
-      "source_ids": [],
       "evidence_ids": [
         "B6"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
     },
     {
       "id": "VFX-1206",
@@ -1508,11 +1508,11 @@
         "碎相"
       ],
       "file": "12_法相与天地异象.md",
-      "source_ids": [],
       "evidence_ids": [
         "B6"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
     },
     {
       "id": "VFX-1207",
@@ -1524,11 +1524,11 @@
         "天象"
       ],
       "file": "12_法相与天地异象.md",
-      "source_ids": [],
       "evidence_ids": [
         "B6"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
     },
     {
       "id": "VFX-1208",
@@ -1540,11 +1540,11 @@
         "镜像天穹"
       ],
       "file": "12_法相与天地异象.md",
-      "source_ids": [],
       "evidence_ids": [
         "B6"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
     },
     {
       "id": "VFX-1301",
@@ -1556,13 +1556,13 @@
         "爆炸"
       ],
       "file": "13_爆炸与冲击.md",
-      "source_ids": [],
       "evidence_ids": [
         "B3",
         "B4",
         "P2"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
     },
     {
       "id": "VFX-1302",
@@ -1574,13 +1574,13 @@
         "能量爆发"
       ],
       "file": "13_爆炸与冲击.md",
-      "source_ids": [],
       "evidence_ids": [
         "B3",
         "B4",
         "P2"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
     },
     {
       "id": "VFX-1303",
@@ -1592,13 +1592,13 @@
         "尘环"
       ],
       "file": "13_爆炸与冲击.md",
-      "source_ids": [],
       "evidence_ids": [
         "B3",
         "B4",
         "P2"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
     },
     {
       "id": "VFX-1304",
@@ -1610,13 +1610,13 @@
         "喷流"
       ],
       "file": "13_爆炸与冲击.md",
-      "source_ids": [],
       "evidence_ids": [
         "B3",
         "B4",
         "P2"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
     },
     {
       "id": "VFX-1305",
@@ -1628,13 +1628,13 @@
         "分段爆发"
       ],
       "file": "13_爆炸与冲击.md",
-      "source_ids": [],
       "evidence_ids": [
         "B3",
         "B4",
         "P2"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
     },
     {
       "id": "VFX-1306",
@@ -1646,13 +1646,13 @@
         "收缩塌陷"
       ],
       "file": "13_爆炸与冲击.md",
-      "source_ids": [],
       "evidence_ids": [
         "B3",
         "B4",
         "P2"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
     },
     {
       "id": "VFX-1307",
@@ -1664,13 +1664,13 @@
         "水压"
       ],
       "file": "13_爆炸与冲击.md",
-      "source_ids": [],
       "evidence_ids": [
         "B3",
         "B4",
         "P2"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
     },
     {
       "id": "VFX-1308",
@@ -1683,13 +1683,13 @@
         "星爆"
       ],
       "file": "13_爆炸与冲击.md",
-      "source_ids": [],
       "evidence_ids": [
         "B3",
         "B4",
         "P2"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
     },
     {
       "id": "VFX-1401",
@@ -1701,11 +1701,11 @@
         "粒子炮"
       ],
       "file": "14_光束与光场.md",
-      "source_ids": [],
       "evidence_ids": [
         "B6"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
     },
     {
       "id": "VFX-1402",
@@ -1717,11 +1717,11 @@
         "激光扫场"
       ],
       "file": "14_光束与光场.md",
-      "source_ids": [],
       "evidence_ids": [
         "B6"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
     },
     {
       "id": "VFX-1403",
@@ -1733,11 +1733,11 @@
         "贯天光柱"
       ],
       "file": "14_光束与光场.md",
-      "source_ids": [],
       "evidence_ids": [
         "B6"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
     },
     {
       "id": "VFX-1404",
@@ -1749,11 +1749,11 @@
         "波环"
       ],
       "file": "14_光束与光场.md",
-      "source_ids": [],
       "evidence_ids": [
         "B6"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
     },
     {
       "id": "VFX-1405",
@@ -1765,11 +1765,11 @@
         "分束"
       ],
       "file": "14_光束与光场.md",
-      "source_ids": [],
       "evidence_ids": [
         "B6"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
     },
     {
       "id": "VFX-1406",
@@ -1782,11 +1782,11 @@
         "冠环"
       ],
       "file": "14_光束与光场.md",
-      "source_ids": [],
       "evidence_ids": [
         "B6"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
     },
     {
       "id": "VFX-1407",
@@ -1798,11 +1798,11 @@
         "光尘"
       ],
       "file": "14_光束与光场.md",
-      "source_ids": [],
       "evidence_ids": [
         "B6"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
     },
     {
       "id": "VFX-1408",
@@ -1814,11 +1814,11 @@
         "光墙"
       ],
       "file": "14_光束与光场.md",
-      "source_ids": [],
       "evidence_ids": [
         "B6"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
     },
     {
       "id": "VFX-1501",
@@ -1831,12 +1831,12 @@
         "雷雨"
       ],
       "file": "15_雷暴与电磁.md",
-      "source_ids": [],
       "evidence_ids": [
         "B5",
         "B6"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
     },
     {
       "id": "VFX-1502",
@@ -1849,12 +1849,12 @@
         "电罩"
       ],
       "file": "15_雷暴与电磁.md",
-      "source_ids": [],
       "evidence_ids": [
         "B5",
         "B6"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
     },
     {
       "id": "VFX-1503",
@@ -1866,12 +1866,12 @@
         "分叉雷"
       ],
       "file": "15_雷暴与电磁.md",
-      "source_ids": [],
       "evidence_ids": [
         "B5",
         "B6"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
     },
     {
       "id": "VFX-1504",
@@ -1883,12 +1883,12 @@
         "电流沿地"
       ],
       "file": "15_雷暴与电磁.md",
-      "source_ids": [],
       "evidence_ids": [
         "B5",
         "B6"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
     },
     {
       "id": "VFX-1505",
@@ -1901,12 +1901,12 @@
         "电环"
       ],
       "file": "15_雷暴与电磁.md",
-      "source_ids": [],
       "evidence_ids": [
         "B5",
         "B6"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
     },
     {
       "id": "VFX-1506",
@@ -1918,12 +1918,12 @@
         "电甲"
       ],
       "file": "15_雷暴与电磁.md",
-      "source_ids": [],
       "evidence_ids": [
         "B5",
         "B6"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
     },
     {
       "id": "VFX-1507",
@@ -1935,12 +1935,12 @@
         "雷兽"
       ],
       "file": "15_雷暴与电磁.md",
-      "source_ids": [],
       "evidence_ids": [
         "B5",
         "B6"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
     },
     {
       "id": "VFX-1508",
@@ -1952,12 +1952,12 @@
         "雷聚"
       ],
       "file": "15_雷暴与电磁.md",
-      "source_ids": [],
       "evidence_ids": [
         "B5",
         "B6"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
     },
     {
       "id": "VFX-1601",
@@ -1970,13 +1970,13 @@
         "汇聚"
       ],
       "file": "16_粒子与群体运动.md",
-      "source_ids": [],
       "evidence_ids": [
         "P1",
         "P3",
         "B6"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
     },
     {
       "id": "VFX-1602",
@@ -1989,13 +1989,13 @@
         "沙尘"
       ],
       "file": "16_粒子与群体运动.md",
-      "source_ids": [],
       "evidence_ids": [
         "P1",
         "P3",
         "B6"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
     },
     {
       "id": "VFX-1603",
@@ -2008,13 +2008,13 @@
         "环绕"
       ],
       "file": "16_粒子与群体运动.md",
-      "source_ids": [],
       "evidence_ids": [
         "P1",
         "P3",
         "B6"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
     },
     {
       "id": "VFX-1604",
@@ -2027,13 +2027,13 @@
         "能量绸"
       ],
       "file": "16_粒子与群体运动.md",
-      "source_ids": [],
       "evidence_ids": [
         "P1",
         "P3",
         "B6"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
     },
     {
       "id": "VFX-1605",
@@ -2046,13 +2046,13 @@
         "火星喷溅"
       ],
       "file": "16_粒子与群体运动.md",
-      "source_ids": [],
       "evidence_ids": [
         "P1",
         "P3",
         "B6"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
     },
     {
       "id": "VFX-1606",
@@ -2064,13 +2064,13 @@
         "花瓣旋风"
       ],
       "file": "16_粒子与群体运动.md",
-      "source_ids": [],
       "evidence_ids": [
         "P1",
         "P3",
         "B6"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
     },
     {
       "id": "VFX-1607",
@@ -2083,13 +2083,13 @@
         "体积显形"
       ],
       "file": "16_粒子与群体运动.md",
-      "source_ids": [],
       "evidence_ids": [
         "P1",
         "P3",
         "B6"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
     },
     {
       "id": "VFX-1608",
@@ -2102,13 +2102,13 @@
         "虫群"
       ],
       "file": "16_粒子与群体运动.md",
-      "source_ids": [],
       "evidence_ids": [
         "P1",
         "P3",
         "B6"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
     },
     {
       "id": "VFX-1701",
@@ -2120,12 +2120,12 @@
         "元素对抗"
       ],
       "file": "17_元素复合与场域.md",
-      "source_ids": [],
       "evidence_ids": [
         "B6",
         "P1"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
     },
     {
       "id": "VFX-1702",
@@ -2137,12 +2137,12 @@
         "雷暴龙卷"
       ],
       "file": "17_元素复合与场域.md",
-      "source_ids": [],
       "evidence_ids": [
         "B6",
         "P1"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
     },
     {
       "id": "VFX-1703",
@@ -2154,12 +2154,12 @@
         "元素封层"
       ],
       "file": "17_元素复合与场域.md",
-      "source_ids": [],
       "evidence_ids": [
         "B6",
         "P1"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
     },
     {
       "id": "VFX-1704",
@@ -2171,12 +2171,12 @@
         "流砂"
       ],
       "file": "17_元素复合与场域.md",
-      "source_ids": [],
       "evidence_ids": [
         "B6",
         "P1"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
     },
     {
       "id": "VFX-1705",
@@ -2188,12 +2188,12 @@
         "天云"
       ],
       "file": "17_元素复合与场域.md",
-      "source_ids": [],
       "evidence_ids": [
         "B6",
         "P1"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
     },
     {
       "id": "VFX-1706",
@@ -2206,12 +2206,12 @@
         "引力旋盘"
       ],
       "file": "17_元素复合与场域.md",
-      "source_ids": [],
       "evidence_ids": [
         "B6",
         "P1"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
     },
     {
       "id": "VFX-1707",
@@ -2223,12 +2223,12 @@
         "天幕垂帘"
       ],
       "file": "17_元素复合与场域.md",
-      "source_ids": [],
       "evidence_ids": [
         "B6",
         "P1"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
     },
     {
       "id": "VFX-1708",
@@ -2240,12 +2240,12 @@
         "浮空地块"
       ],
       "file": "17_元素复合与场域.md",
-      "source_ids": [],
       "evidence_ids": [
         "B6",
         "P1"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
     },
     {
       "id": "VFX-1801",
@@ -2258,13 +2258,13 @@
         "解体"
       ],
       "file": "18_消散溶解与余波.md",
-      "source_ids": [],
       "evidence_ids": [
         "B6",
         "B7",
         "P1"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
     },
     {
       "id": "VFX-1802",
@@ -2276,13 +2276,13 @@
         "石粉"
       ],
       "file": "18_消散溶解与余波.md",
-      "source_ids": [],
       "evidence_ids": [
         "B6",
         "B7",
         "P1"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
     },
     {
       "id": "VFX-1803",
@@ -2294,13 +2294,13 @@
         "黑烟离体"
       ],
       "file": "18_消散溶解与余波.md",
-      "source_ids": [],
       "evidence_ids": [
         "B6",
         "B7",
         "P1"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
     },
     {
       "id": "VFX-1804",
@@ -2312,13 +2312,13 @@
         "粒子回卷"
       ],
       "file": "18_消散溶解与余波.md",
-      "source_ids": [],
       "evidence_ids": [
         "B6",
         "B7",
         "P1"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
     },
     {
       "id": "VFX-1805",
@@ -2331,13 +2331,13 @@
         "飘火"
       ],
       "file": "18_消散溶解与余波.md",
-      "source_ids": [],
       "evidence_ids": [
         "B6",
         "B7",
         "P1"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
     },
     {
       "id": "VFX-1806",
@@ -2350,13 +2350,13 @@
         "水雾"
       ],
       "file": "18_消散溶解与余波.md",
-      "source_ids": [],
       "evidence_ids": [
         "B6",
         "B7",
         "P1"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
     },
     {
       "id": "VFX-1807",
@@ -2368,13 +2368,13 @@
         "裂隙收口"
       ],
       "file": "18_消散溶解与余波.md",
-      "source_ids": [],
       "evidence_ids": [
         "B6",
         "B7",
         "P1"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
     },
     {
       "id": "VFX-1808",
@@ -2386,13 +2386,776 @@
         "巨相散去"
       ],
       "file": "18_消散溶解与余波.md",
-      "source_ids": [],
       "evidence_ids": [
         "B6",
         "B7",
         "P1"
       ],
-      "validation_status": "adaptation_unverified"
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
+    },
+    {
+      "id": "VFX-1901",
+      "name": "浮游炮齐射阵列",
+      "category": "机甲武装与能量兵器",
+      "keywords": [
+        "浮游炮",
+        "浮游单元",
+        "齐射",
+        "武装阵列"
+      ],
+      "file": "19_机甲武装与能量兵器.md",
+      "evidence_ids": [
+        "B6",
+        "P1",
+        "P3"
+      ],
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
+    },
+    {
+      "id": "VFX-1902",
+      "name": "推进器蓝焰爆冲",
+      "category": "机甲武装与能量兵器",
+      "keywords": [
+        "推进器",
+        "喷口",
+        "尾焰",
+        "爆冲",
+        "加速"
+      ],
+      "file": "19_机甲武装与能量兵器.md",
+      "evidence_ids": [
+        "B3",
+        "B4",
+        "B6"
+      ],
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
+    },
+    {
+      "id": "VFX-1903",
+      "name": "过载排压蒸汽",
+      "category": "机甲武装与能量兵器",
+      "keywords": [
+        "过载",
+        "排压",
+        "蒸汽",
+        "散热",
+        "机甲排气"
+      ],
+      "file": "19_机甲武装与能量兵器.md",
+      "evidence_ids": [
+        "B4",
+        "B6"
+      ],
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
+    },
+    {
+      "id": "VFX-1904",
+      "name": "高频光刃展开",
+      "category": "机甲武装与能量兵器",
+      "keywords": [
+        "光刃",
+        "能量剑",
+        "粒子刃",
+        "光剑",
+        "展开"
+      ],
+      "file": "19_机甲武装与能量兵器.md",
+      "evidence_ids": [
+        "B5",
+        "B6"
+      ],
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
+    },
+    {
+      "id": "VFX-1905",
+      "name": "轨道炮蓄能后坐",
+      "category": "机甲武装与能量兵器",
+      "keywords": [
+        "轨道炮",
+        "电磁炮",
+        "蓄能",
+        "穿甲炮",
+        "炮击"
+      ],
+      "file": "19_机甲武装与能量兵器.md",
+      "evidence_ids": [
+        "B5",
+        "B6",
+        "P2"
+      ],
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
+    },
+    {
+      "id": "VFX-1906",
+      "name": "全息战术护幕",
+      "category": "机甲武装与能量兵器",
+      "keywords": [
+        "全息护幕",
+        "战术护盾",
+        "力场盾",
+        "蜂窝盾"
+      ],
+      "file": "19_机甲武装与能量兵器.md",
+      "evidence_ids": [
+        "B6",
+        "B7"
+      ],
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
+    },
+    {
+      "id": "VFX-1907",
+      "name": "纳米甲拼装重构",
+      "category": "机甲武装与能量兵器",
+      "keywords": [
+        "纳米甲",
+        "装甲展开",
+        "机械重构",
+        "覆甲"
+      ],
+      "file": "19_机甲武装与能量兵器.md",
+      "evidence_ids": [
+        "B6",
+        "P1",
+        "P3"
+      ],
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
+    },
+    {
+      "id": "VFX-1908",
+      "name": "微弹幕尾迹齐射",
+      "category": "机甲武装与能量兵器",
+      "keywords": [
+        "微导弹",
+        "弹幕",
+        "烟尾齐射",
+        "追踪弹幕"
+      ],
+      "file": "19_机甲武装与能量兵器.md",
+      "evidence_ids": [
+        "B3",
+        "B4",
+        "P1",
+        "P3"
+      ],
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
+    },
+    {
+      "id": "VFX-2001",
+      "name": "数据撕裂错位斩",
+      "category": "故障异能与赛博干扰",
+      "keywords": [
+        "故障斩",
+        "数据撕裂",
+        "错位斩",
+        "赛博斩击"
+      ],
+      "file": "20_故障异能与赛博干扰.md",
+      "evidence_ids": [
+        "B6",
+        "P1"
+      ],
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
+    },
+    {
+      "id": "VFX-2002",
+      "name": "红蓝套色空间崩坏",
+      "category": "故障异能与赛博干扰",
+      "keywords": [
+        "套色错位",
+        "异能崩坏",
+        "空间故障",
+        "红蓝虚边"
+      ],
+      "file": "20_故障异能与赛博干扰.md",
+      "evidence_ids": [
+        "B6",
+        "P2"
+      ],
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
+    },
+    {
+      "id": "VFX-2003",
+      "name": "信号噪点瞬移",
+      "category": "故障异能与赛博干扰",
+      "keywords": [
+        "故障瞬移",
+        "噪点闪烁",
+        "闪现",
+        "空间跳跃"
+      ],
+      "file": "20_故障异能与赛博干扰.md",
+      "evidence_ids": [
+        "B6",
+        "P1"
+      ],
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
+    },
+    {
+      "id": "VFX-2004",
+      "name": "电磁脉冲瘫痪波",
+      "category": "故障异能与赛博干扰",
+      "keywords": [
+        "电磁脉冲",
+        "EMP",
+        "断电波",
+        "干扰环"
+      ],
+      "file": "20_故障异能与赛博干扰.md",
+      "evidence_ids": [
+        "B5",
+        "B6",
+        "P2"
+      ],
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
+    },
+    {
+      "id": "VFX-2005",
+      "name": "精神闪回视野剥离",
+      "category": "故障异能与赛博干扰",
+      "keywords": [
+        "精神冲击",
+        "闪回",
+        "黑白负片",
+        "视野剥离"
+      ],
+      "file": "20_故障异能与赛博干扰.md",
+      "evidence_ids": [
+        "B6"
+      ],
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
+    },
+    {
+      "id": "VFX-2006",
+      "name": "虚拟网格解构",
+      "category": "故障异能与赛博干扰",
+      "keywords": [
+        "网格解构",
+        "线框化",
+        "数据化",
+        "空间网格"
+      ],
+      "file": "20_故障异能与赛博干扰.md",
+      "evidence_ids": [
+        "B6",
+        "P1"
+      ],
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
+    },
+    {
+      "id": "VFX-2007",
+      "name": "像素碎解侵蚀",
+      "category": "故障异能与赛博干扰",
+      "keywords": [
+        "像素碎解",
+        "方块消解",
+        "数据崩解",
+        "侵蚀"
+      ],
+      "file": "20_故障异能与赛博干扰.md",
+      "evidence_ids": [
+        "B6",
+        "B7",
+        "P1"
+      ],
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
+    },
+    {
+      "id": "VFX-2008",
+      "name": "过载视觉失真场",
+      "category": "故障异能与赛博干扰",
+      "keywords": [
+        "失真场",
+        "空间扭曲",
+        "折射场",
+        "重力透镜"
+      ],
+      "file": "20_故障异能与赛博干扰.md",
+      "evidence_ids": [
+        "B6",
+        "P1",
+        "P2"
+      ],
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
+    },
+    {
+      "id": "VFX-2101",
+      "name": "贴地影刺突袭",
+      "category": "暗影血煞与毒蚀",
+      "keywords": [
+        "影刺",
+        "暗影突刺",
+        "影子攻击",
+        "影刃"
+      ],
+      "file": "21_暗影血煞与毒蚀.md",
+      "evidence_ids": [
+        "B6",
+        "P1"
+      ],
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
+    },
+    {
+      "id": "VFX-2102",
+      "name": "暗影吞噬潜行",
+      "category": "暗影血煞与毒蚀",
+      "keywords": [
+        "影遁",
+        "暗影潜行",
+        "融影",
+        "黑影吞噬"
+      ],
+      "file": "21_暗影血煞与毒蚀.md",
+      "evidence_ids": [
+        "B6",
+        "P1"
+      ],
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
+    },
+    {
+      "id": "VFX-2103",
+      "name": "血气重压红雾",
+      "category": "暗影血煞与毒蚀",
+      "keywords": [
+        "血雾",
+        "血气",
+        "煞气红雾",
+        "猩红压迫"
+      ],
+      "file": "21_暗影血煞与毒蚀.md",
+      "evidence_ids": [
+        "B4",
+        "B6"
+      ],
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
+    },
+    {
+      "id": "VFX-2104",
+      "name": "血刃挥斩凝滴",
+      "category": "暗影血煞与毒蚀",
+      "keywords": [
+        "血刃",
+        "血斩",
+        "凝血剑气",
+        "猩红弧斩"
+      ],
+      "file": "21_暗影血煞与毒蚀.md",
+      "evidence_ids": [
+        "B6",
+        "B8",
+        "P1"
+      ],
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
+    },
+    {
+      "id": "VFX-2105",
+      "name": "腐蚀毒雾蔓延",
+      "category": "暗影血煞与毒蚀",
+      "keywords": [
+        "毒雾",
+        "瘴气",
+        "腐蚀雾",
+        "绿雾"
+      ],
+      "file": "21_暗影血煞与毒蚀.md",
+      "evidence_ids": [
+        "B4",
+        "B6"
+      ],
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
+    },
+    {
+      "id": "VFX-2106",
+      "name": "酸液蚀穿冒泡",
+      "category": "暗影血煞与毒蚀",
+      "keywords": [
+        "酸液",
+        "腐蚀液",
+        "蚀穿",
+        "熔蚀",
+        "毒液"
+      ],
+      "file": "21_暗影血煞与毒蚀.md",
+      "evidence_ids": [
+        "B6",
+        "B7"
+      ],
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
+    },
+    {
+      "id": "VFX-2107",
+      "name": "黑雾锁喉缠绕",
+      "category": "暗影血煞与毒蚀",
+      "keywords": [
+        "黑雾缠绕",
+        "影锁",
+        "暗雾束缚",
+        "煞雾锁链"
+      ],
+      "file": "21_暗影血煞与毒蚀.md",
+      "evidence_ids": [
+        "B6",
+        "P1"
+      ],
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
+    },
+    {
+      "id": "VFX-2108",
+      "name": "煞气威压震场",
+      "category": "暗影血煞与毒蚀",
+      "keywords": [
+        "煞气",
+        "威压",
+        "气场压迫",
+        "霸气震场"
+      ],
+      "file": "21_暗影血煞与毒蚀.md",
+      "evidence_ids": [
+        "B6",
+        "P2"
+      ],
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
+    },
+    {
+      "id": "VFX-2201",
+      "name": "燃符连阵引爆",
+      "category": "符箓法器与音律重兵",
+      "keywords": [
+        "符箓",
+        "燃符",
+        "爆裂符",
+        "符阵",
+        "连环符"
+      ],
+      "file": "22_符箓法器与音律重兵.md",
+      "evidence_ids": [
+        "B3",
+        "B4",
+        "B6",
+        "P3"
+      ],
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
+    },
+    {
+      "id": "VFX-2202",
+      "name": "镇压法器虚影",
+      "category": "符箓法器与音律重兵",
+      "keywords": [
+        "金钟",
+        "宝塔",
+        "法器虚影",
+        "镇压",
+        "印玺"
+      ],
+      "file": "22_符箓法器与音律重兵.md",
+      "evidence_ids": [
+        "B6",
+        "P2"
+      ],
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
+    },
+    {
+      "id": "VFX-2203",
+      "name": "音律弦刃气斩",
+      "category": "符箓法器与音律重兵",
+      "keywords": [
+        "琴音",
+        "音刃",
+        "声波刃",
+        "笛音",
+        "乐器攻击"
+      ],
+      "file": "22_符箓法器与音律重兵.md",
+      "evidence_ids": [
+        "B6",
+        "P1"
+      ],
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
+    },
+    {
+      "id": "VFX-2204",
+      "name": "铃音震魂涟漪",
+      "category": "符箓法器与音律重兵",
+      "keywords": [
+        "铃音",
+        "音波涟漪",
+        "震魂",
+        "钟声波纹"
+      ],
+      "file": "22_符箓法器与音律重兵.md",
+      "evidence_ids": [
+        "B6",
+        "P2"
+      ],
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
+    },
+    {
+      "id": "VFX-2205",
+      "name": "大刀劈浪重芒",
+      "category": "符箓法器与音律重兵",
+      "keywords": [
+        "刀芒",
+        "重刀",
+        "刀气",
+        "劈浪",
+        "霸刀"
+      ],
+      "file": "22_符箓法器与音律重兵.md",
+      "evidence_ids": [
+        "B6",
+        "B7",
+        "P2"
+      ],
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
+    },
+    {
+      "id": "VFX-2206",
+      "name": "长枪旋龙穿刺",
+      "category": "符箓法器与音律重兵",
+      "keywords": [
+        "枪芒",
+        "旋枪",
+        "枪龙",
+        "螺旋穿刺",
+        "龙枪"
+      ],
+      "file": "22_符箓法器与音律重兵.md",
+      "evidence_ids": [
+        "B6",
+        "P1"
+      ],
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
+    },
+    {
+      "id": "VFX-2207",
+      "name": "巨镰弧影割裂",
+      "category": "符箓法器与音律重兵",
+      "keywords": [
+        "巨镰",
+        "镰影",
+        "死神镰",
+        "弧形斩裂",
+        "暗月斩"
+      ],
+      "file": "22_符箓法器与音律重兵.md",
+      "evidence_ids": [
+        "B6",
+        "P1"
+      ],
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
+    },
+    {
+      "id": "VFX-2208",
+      "name": "折扇风墨卷袭",
+      "category": "符箓法器与音律重兵",
+      "keywords": [
+        "折扇",
+        "扇风",
+        "水墨风",
+        "墨浪",
+        "扇气"
+      ],
+      "file": "22_符箓法器与音律重兵.md",
+      "evidence_ids": [
+        "B6",
+        "P1"
+      ],
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
+    },
+    {
+      "id": "VFX-2301",
+      "name": "套刃漩涡蓄能",
+      "category": "爆款巨构与高燃视觉原型",
+      "keywords": [
+        "套刃漩涡",
+        "刀身蓄能",
+        "贴刃滑行",
+        "微距蓄能",
+        "能量环"
+      ],
+      "file": "23_爆款巨构与高燃视觉原型.md",
+      "evidence_ids": [
+        "B6",
+        "P1"
+      ],
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
+    },
+    {
+      "id": "VFX-2302",
+      "name": "横向暴聚凝刃",
+      "category": "爆款巨构与高燃视觉原型",
+      "keywords": [
+        "横向凝刃",
+        "粒子聚剑",
+        "满屏聚粒",
+        "凝形开场",
+        "樱粉光粒"
+      ],
+      "file": "23_爆款巨构与高燃视觉原型.md",
+      "evidence_ids": [
+        "B6",
+        "P1",
+        "P3"
+      ],
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
+    },
+    {
+      "id": "VFX-2303",
+      "name": "正交双面星芒法阵",
+      "category": "爆款巨构与高燃视觉原型",
+      "keywords": [
+        "正交法阵",
+        "双面法阵",
+        "立体星芒阵",
+        "地阵背阵",
+        "魔法阵"
+      ],
+      "file": "23_爆款巨构与高燃视觉原型.md",
+      "evidence_ids": [
+        "B6",
+        "P1"
+      ],
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
+    },
+    {
+      "id": "VFX-2304",
+      "name": "立体巨型弯月斩",
+      "category": "爆款巨构与高燃视觉原型",
+      "keywords": [
+        "立体弯月",
+        "巨型月牙",
+        "暗影内弧",
+        "碎晶弯月",
+        "滞空拖尾"
+      ],
+      "file": "23_爆款巨构与高燃视觉原型.md",
+      "evidence_ids": [
+        "B6",
+        "B7",
+        "P1"
+      ],
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
+    },
+    {
+      "id": "VFX-2305",
+      "name": "过肩星芒多束聚爆",
+      "category": "爆款巨构与高燃视觉原型",
+      "keywords": [
+        "过肩星芒阵",
+        "多束汇聚",
+        "伞状齐射",
+        "通天光柱",
+        "烟墙"
+      ],
+      "file": "23_爆款巨构与高燃视觉原型.md",
+      "evidence_ids": [
+        "B3",
+        "B4",
+        "B6",
+        "P2"
+      ],
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
+    },
+    {
+      "id": "VFX-2306",
+      "name": "音爆球壳双龙光锥",
+      "category": "爆款巨构与高燃视觉原型",
+      "keywords": [
+        "音爆球壳",
+        "双龙光锥",
+        "飞檐剪影",
+        "极远对轰",
+        "空气球壳"
+      ],
+      "file": "23_爆款巨构与高燃视觉原型.md",
+      "evidence_ids": [
+        "B3",
+        "B6",
+        "P2"
+      ],
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
+    },
+    {
+      "id": "VFX-2307",
+      "name": "晶簇巨剑下压碎岩龙卷",
+      "category": "爆款巨构与高燃视觉原型",
+      "keywords": [
+        "晶簇",
+        "晶簇封印",
+        "百米巨剑",
+        "剑柄下压",
+        "碎岩龙卷",
+        "终极四段"
+      ],
+      "file": "23_爆款巨构与高燃视觉原型.md",
+      "evidence_ids": [
+        "B4",
+        "B6",
+        "B7",
+        "P2",
+        "P3"
+      ],
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
+    },
+    {
+      "id": "VFX-2308",
+      "name": "渗光预警与浮岩通天柱",
+      "category": "爆款巨构与高燃视觉原型",
+      "keywords": [
+        "渗光预警",
+        "紫黑撕裂",
+        "浮岩光柱",
+        "蘑菇气环",
+        "二阶段爆发"
+      ],
+      "file": "23_爆款巨构与高燃视觉原型.md",
+      "evidence_ids": [
+        "B3",
+        "B4",
+        "B7",
+        "P2"
+      ],
+      "validation_status": "adaptation_unverified",
+      "source_ids": []
     }
   ]
 }

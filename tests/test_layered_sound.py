@@ -14,11 +14,16 @@ LABELS = ('动作层：', '特效层：', '环境层：', '同步节点：', '�
 class LayeredSound(unittest.TestCase):
     def test_template_and_compile_keep_frontstage_audio_layers(self):
         template = (ROOT / 'references/video-prompt-template.txt').read_text(encoding='utf-8')
-        for label in LABELS:
-            self.assertTrue(label in template, label)
+        self.assertIn('【声音】', template)
+        self.assertIn('直接可听的真实声景', template)
         self.assertNotIn('完成检查', template)
         for m in ('sound', 'compile', 'validate'):
             self.assertTrue('layered-sound-design.md' in (ROOT / f'references/modules/{m}.md').read_text(encoding='utf-8'), m)
+        from workflow_delivery import shot_audio_details
+        sd_text = '——0—3秒：【开伞】\n细雨里伞骨弹开。\n【声音】铜扣脆响，骨架连弹，雨滴转为敲击伞面。'
+        self.assertEqual(shot_audio_details(sd_text), {'——0—3秒：【开伞】': {'声音': '铜扣脆响，骨架连弹，雨滴转为敲击伞面。'}})
+        with self.assertRaisesRegex(ValueError, 'missing audio content'):
+            shot_audio_details('——0—3秒：【开伞】\n细雨里伞骨弹开。\n【声音】')
 
     def test_real_six_stage_rule_delivery_and_fingerprints(self):
         t = {'mode': 'prompt'}

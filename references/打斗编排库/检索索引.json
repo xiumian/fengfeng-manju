@@ -1,5 +1,5 @@
 {
-  "version": "2.0",
+  "version": "2.1",
   "entries": [
     {
       "id": "ACT-0101",
@@ -66,6 +66,42 @@
       "validation_status": "adaptation_unverified"
     },
     {
+      "id": "ACT-0105",
+      "name": "贴身擒腕反摔",
+      "category": "徒手交锋",
+      "keywords": [
+        "擒拿",
+        "抓腕",
+        "反摔",
+        "过肩摔",
+        "近身控制"
+      ],
+      "file": "01_徒手交锋.md",
+      "evidence_ids": [
+        "B1",
+        "B2"
+      ],
+      "validation_status": "adaptation_unverified"
+    },
+    {
+      "id": "ACT-0106",
+      "name": "低扫破稳追膝",
+      "category": "徒手交锋",
+      "keywords": [
+        "低扫",
+        "扫腿",
+        "破下盘",
+        "膝撞",
+        "追击"
+      ],
+      "file": "01_徒手交锋.md",
+      "evidence_ids": [
+        "B1",
+        "B2"
+      ],
+      "validation_status": "adaptation_unverified"
+    },
+    {
       "id": "ACT-0201",
       "name": "刀剑交错",
       "category": "刀剑交锋",
@@ -121,6 +157,42 @@
         "失剑",
         "脱手",
         "保剑"
+      ],
+      "file": "02_刀剑交锋.md",
+      "evidence_ids": [
+        "B1",
+        "B2"
+      ],
+      "validation_status": "adaptation_unverified"
+    },
+    {
+      "id": "ACT-0205",
+      "name": "借力卸刃切内",
+      "category": "刀剑交锋",
+      "keywords": [
+        "卸刃",
+        "粘刃",
+        "滑刃",
+        "贴切",
+        "借力打力"
+      ],
+      "file": "02_刀剑交锋.md",
+      "evidence_ids": [
+        "B1",
+        "B2"
+      ],
+      "validation_status": "adaptation_unverified"
+    },
+    {
+      "id": "ACT-0206",
+      "name": "回身反撩断追",
+      "category": "刀剑交锋",
+      "keywords": [
+        "回身斩",
+        "反撩",
+        "拖刀",
+        "断追",
+        "反杀"
       ],
       "file": "02_刀剑交锋.md",
       "evidence_ids": [
@@ -195,6 +267,40 @@
       "validation_status": "adaptation_unverified"
     },
     {
+      "id": "ACT-0305",
+      "name": "长枪回马挑扫",
+      "category": "长短与重软武器",
+      "keywords": [
+        "回马枪",
+        "枪尾横扫",
+        "挑扫",
+        "长兵反击"
+      ],
+      "file": "03_长短与重软武器.md",
+      "evidence_ids": [
+        "B1",
+        "B2"
+      ],
+      "validation_status": "adaptation_unverified"
+    },
+    {
+      "id": "ACT-0306",
+      "name": "软索缠兵夺势",
+      "category": "长短与重软武器",
+      "keywords": [
+        "鞭缠",
+        "锁链缠刀",
+        "软兵制硬",
+        "夺兵"
+      ],
+      "file": "03_长短与重软武器.md",
+      "evidence_ids": [
+        "B1",
+        "B2"
+      ],
+      "validation_status": "adaptation_unverified"
+    },
+    {
       "id": "ACT-0401",
       "name": "追逐转角",
       "category": "环境与追逐",
@@ -250,6 +356,40 @@
         "窄道",
         "错身",
         "通道"
+      ],
+      "file": "04_环境与追逐.md",
+      "evidence_ids": [
+        "B1",
+        "B2"
+      ],
+      "validation_status": "adaptation_unverified"
+    },
+    {
+      "id": "ACT-0405",
+      "name": "踢物阻道抢先",
+      "category": "环境与追逐",
+      "keywords": [
+        "踢物挡路",
+        "掀翻障碍",
+        "阻追",
+        "街巷追逐"
+      ],
+      "file": "04_环境与追逐.md",
+      "evidence_ids": [
+        "B1",
+        "B2"
+      ],
+      "validation_status": "adaptation_unverified"
+    },
+    {
+      "id": "ACT-0406",
+      "name": "檐脊高低跃截",
+      "category": "环境与追逐",
+      "keywords": [
+        "屋顶追逐",
+        "檐脊",
+        "跃截",
+        "高低追逃"
       ],
       "file": "04_环境与追逐.md",
       "evidence_ids": [
@@ -324,6 +464,41 @@
       "validation_status": "adaptation_unverified"
     },
     {
+      "id": "ACT-0505",
+      "name": "抛物接力脱围",
+      "category": "护送与夺物",
+      "keywords": [
+        "抛物传接",
+        "接力夺物",
+        "空中抛接",
+        "转移目标"
+      ],
+      "file": "05_护送与夺物.md",
+      "evidence_ids": [
+        "B1",
+        "B2"
+      ],
+      "validation_status": "adaptation_unverified"
+    },
+    {
+      "id": "ACT-0506",
+      "name": "断后卡门拖敌",
+      "category": "护送与夺物",
+      "keywords": [
+        "断后",
+        "守门",
+        "卡口",
+        "一夫当关",
+        "拖延追兵"
+      ],
+      "file": "05_护送与夺物.md",
+      "evidence_ids": [
+        "B1",
+        "B2"
+      ],
+      "validation_status": "adaptation_unverified"
+    },
+    {
       "id": "ACT-0601",
       "name": "两面压力",
       "category": "多人压力与协作",
@@ -379,6 +554,40 @@
         "敌压",
         "包围",
         "持续逼近"
+      ],
+      "file": "06_多人压力与协作.md",
+      "evidence_ids": [
+        "B1",
+        "B2"
+      ],
+      "validation_status": "adaptation_unverified"
+    },
+    {
+      "id": "ACT-0605",
+      "name": "借敌挡敌换位",
+      "category": "多人压力与协作",
+      "keywords": [
+        "借敌挡敌",
+        "人盾",
+        "旋身换位",
+        "群战借势"
+      ],
+      "file": "06_多人压力与协作.md",
+      "evidence_ids": [
+        "B1",
+        "B2"
+      ],
+      "validation_status": "adaptation_unverified"
+    },
+    {
+      "id": "ACT-0606",
+      "name": "双人交错合击",
+      "category": "多人压力与协作",
+      "keywords": [
+        "双人合击",
+        "上下夹攻",
+        "错拍配合",
+        "协同进攻"
       ],
       "file": "06_多人压力与协作.md",
       "evidence_ids": [
@@ -452,6 +661,40 @@
       "validation_status": "adaptation_unverified"
     },
     {
+      "id": "ACT-0705",
+      "name": "空中截击下压",
+      "category": "空中高速与能力战",
+      "keywords": [
+        "空中截击",
+        "制空下压",
+        "半空砸落",
+        "截停"
+      ],
+      "file": "07_空中高速与能力战.md",
+      "evidence_ids": [
+        "B1",
+        "B2"
+      ],
+      "validation_status": "adaptation_unverified"
+    },
+    {
+      "id": "ACT-0706",
+      "name": "绕盲高速突袭",
+      "category": "空中高速与能力战",
+      "keywords": [
+        "绕背突袭",
+        "盲区切入",
+        "高速绕侧",
+        "烟尘突进"
+      ],
+      "file": "07_空中高速与能力战.md",
+      "evidence_ids": [
+        "B1",
+        "B2"
+      ],
+      "validation_status": "adaptation_unverified"
+    },
+    {
       "id": "ACT-0801",
       "name": "受击退让",
       "category": "受击反转与收尾",
@@ -507,6 +750,40 @@
         "撤离",
         "收尾",
         "余势"
+      ],
+      "file": "08_受击反转与收尾.md",
+      "evidence_ids": [
+        "B1",
+        "B2"
+      ],
+      "validation_status": "adaptation_unverified"
+    },
+    {
+      "id": "ACT-0805",
+      "name": "借退卸力反刺",
+      "category": "受击反转与收尾",
+      "keywords": [
+        "借退卸力",
+        "滑步刹停",
+        "反刺",
+        "退中反击"
+      ],
+      "file": "08_受击反转与收尾.md",
+      "evidence_ids": [
+        "B1",
+        "B2"
+      ],
+      "validation_status": "adaptation_unverified"
+    },
+    {
+      "id": "ACT-0806",
+      "name": "伤臂换手绝反",
+      "category": "受击反转与收尾",
+      "keywords": [
+        "换手反击",
+        "伤臂换刃",
+        "绝境反转",
+        "左手接刀"
       ],
       "file": "08_受击反转与收尾.md",
       "evidence_ids": [
@@ -574,6 +851,245 @@
         "破掩体"
       ],
       "file": "09_远程投射与拦截.md",
+      "evidence_ids": [
+        "B1",
+        "B2"
+      ],
+      "validation_status": "adaptation_unverified"
+    },
+    {
+      "id": "ACT-0905",
+      "name": "弧线抛射越掩",
+      "category": "远程投射与拦截",
+      "keywords": [
+        "弧线抛射",
+        "曲射",
+        "越过掩体",
+        "逼位投掷"
+      ],
+      "file": "09_远程投射与拦截.md",
+      "evidence_ids": [
+        "B1",
+        "B2"
+      ],
+      "validation_status": "adaptation_unverified"
+    },
+    {
+      "id": "ACT-0906",
+      "name": "近身格枪偏线",
+      "category": "远程投射与拦截",
+      "keywords": [
+        "推偏枪口",
+        "格弩",
+        "近身夺枪",
+        "偏转弹道"
+      ],
+      "file": "09_远程投射与拦截.md",
+      "evidence_ids": [
+        "B1",
+        "B2"
+      ],
+      "validation_status": "adaptation_unverified"
+    },
+    {
+      "id": "ACT-1001",
+      "name": "居合拔刀瞬斩",
+      "category": "拔刀双刃与高速连斩",
+      "keywords": [
+        "拔刀",
+        "居合",
+        "瞬斩",
+        "拔剑出鞘"
+      ],
+      "file": "10_拔刀双刃与高速连斩.md",
+      "evidence_ids": [
+        "B1",
+        "B2"
+      ],
+      "validation_status": "adaptation_unverified"
+    },
+    {
+      "id": "ACT-1002",
+      "name": "双刃交替压斩",
+      "category": "拔刀双刃与高速连斩",
+      "keywords": [
+        "双刀",
+        "双剑",
+        "连斩",
+        "交替快攻"
+      ],
+      "file": "10_拔刀双刃与高速连斩.md",
+      "evidence_ids": [
+        "B1",
+        "B2"
+      ],
+      "validation_status": "adaptation_unverified"
+    },
+    {
+      "id": "ACT-1003",
+      "name": "反手格刺贴切",
+      "category": "拔刀双刃与高速连斩",
+      "keywords": [
+        "反手刃",
+        "匕首",
+        "短刀",
+        "贴身格刺"
+      ],
+      "file": "10_拔刀双刃与高速连斩.md",
+      "evidence_ids": [
+        "B1",
+        "B2"
+      ],
+      "validation_status": "adaptation_unverified"
+    },
+    {
+      "id": "ACT-1004",
+      "name": "错身延迟收刃",
+      "category": "拔刀双刃与高速连斩",
+      "keywords": [
+        "错身",
+        "延迟生效",
+        "收刀",
+        "一闪"
+      ],
+      "file": "10_拔刀双刃与高速连斩.md",
+      "evidence_ids": [
+        "B1",
+        "B2"
+      ],
+      "validation_status": "adaptation_unverified"
+    },
+    {
+      "id": "ACT-1101",
+      "name": "重装撞盾硬撼",
+      "category": "重装巨体与机甲对撞",
+      "keywords": [
+        "重装对撞",
+        "机甲冲撞",
+        "撞盾",
+        "硬撼"
+      ],
+      "file": "11_重装巨体与机甲对撞.md",
+      "evidence_ids": [
+        "B1",
+        "B2"
+      ],
+      "validation_status": "adaptation_unverified"
+    },
+    {
+      "id": "ACT-1102",
+      "name": "推进冲撞抓摔",
+      "category": "重装巨体与机甲对撞",
+      "keywords": [
+        "机甲抓摔",
+        "推进冲撞",
+        "擒抱砸墙",
+        "突进抱摔"
+      ],
+      "file": "11_重装巨体与机甲对撞.md",
+      "evidence_ids": [
+        "B1",
+        "B2"
+      ],
+      "validation_status": "adaptation_unverified"
+    },
+    {
+      "id": "ACT-1103",
+      "name": "巨体踩踏躲避反击",
+      "category": "重装巨体与机甲对撞",
+      "keywords": [
+        "巨体踩踏",
+        "大小体型战",
+        "躲避巨足",
+        "攀攻关节"
+      ],
+      "file": "11_重装巨体与机甲对撞.md",
+      "evidence_ids": [
+        "B1",
+        "B2"
+      ],
+      "validation_status": "adaptation_unverified"
+    },
+    {
+      "id": "ACT-1104",
+      "name": "火力压制切入近战",
+      "category": "重装巨体与机甲对撞",
+      "keywords": [
+        "火力压制",
+        "突进近战",
+        "射击掩护",
+        "枪刃切换"
+      ],
+      "file": "11_重装巨体与机甲对撞.md",
+      "evidence_ids": [
+        "B1",
+        "B2"
+      ],
+      "validation_status": "adaptation_unverified"
+    },
+    {
+      "id": "ACT-1201",
+      "name": "低姿滑铲穿隙",
+      "category": "贴地闪避与立体借力",
+      "keywords": [
+        "滑铲",
+        "贴地穿过",
+        "低姿闪避",
+        "钻隙"
+      ],
+      "file": "12_贴地闪避与立体借力.md",
+      "evidence_ids": [
+        "B1",
+        "B2"
+      ],
+      "validation_status": "adaptation_unverified"
+    },
+    {
+      "id": "ACT-1202",
+      "name": "蹬墙折返借力",
+      "category": "贴地闪避与立体借力",
+      "keywords": [
+        "蹬墙",
+        "墙跑",
+        "立体折返",
+        "借力变向"
+      ],
+      "file": "12_贴地闪避与立体借力.md",
+      "evidence_ids": [
+        "B1",
+        "B2"
+      ],
+      "validation_status": "adaptation_unverified"
+    },
+    {
+      "id": "ACT-1203",
+      "name": "翻滚卸力续攻",
+      "category": "贴地闪避与立体借力",
+      "keywords": [
+        "翻滚",
+        "受身",
+        "卸力",
+        "滚地续攻"
+      ],
+      "file": "12_贴地闪避与立体借力.md",
+      "evidence_ids": [
+        "B1",
+        "B2"
+      ],
+      "validation_status": "adaptation_unverified"
+    },
+    {
+      "id": "ACT-1204",
+      "name": "高落差俯冲压制",
+      "category": "贴地闪避与立体借力",
+      "keywords": [
+        "高空俯冲",
+        "下劈",
+        "跳劈",
+        "高打低",
+        "跃斩"
+      ],
+      "file": "12_贴地闪避与立体借力.md",
       "evidence_ids": [
         "B1",
         "B2"

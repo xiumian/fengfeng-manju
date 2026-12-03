@@ -100,8 +100,8 @@ OPTIONAL_DOCS = {
     f'{SPECIALTY_ROOT}/README.md',
 }
 OPTIONAL_INDEX = {
-    'references/打斗编排库/索引.md': r'0[1-9]_.+\.md',
-    'references/招式特效库/索引.md': r'(?:0[1-9]|1[0-8])_.+\.md',
+    'references/打斗编排库/索引.md': r'(?:0[1-9]|1[0-2])_.+\.md',
+    'references/招式特效库/索引.md': r'(?:0[1-9]|1[0-9]|2[0-3])_.+\.md',
 }
 
 

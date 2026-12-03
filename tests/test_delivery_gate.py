@@ -94,6 +94,17 @@ class LightDelivery(unittest.TestCase):
         self.assertEqual(result, {'status': 'ready_to_deliver', 'outputs': card['drafts']})
         self.assertNotIn('review', result)
 
+    def test_single_track_sd_sound_block_is_default_and_passes(self):
+        card = candidate()
+        del card['source']['outputs']
+        audio_old = ('【音效】\n动作层：衣袖轻擦。\n特效层：本镜无新增特效声。\n环境层：风声贴着石墙。\n'
+                     '同步节点：衣袖拨开时有轻响。\n主次变化：远风让位给近声。\n跨镜承接：保留未断的风声。')
+        card['drafts']['direct'] = card['drafts']['direct'].replace(
+            audio_old, '【声音】衣袖轻擦石阶，细风贴着石墙持续拂过。')
+        card['plan_receipt'] = viewing_plan_fingerprint(card)
+        result = w.light_deliver(card)
+        self.assertEqual(list(result['outputs']), ['direct'])
+
     def test_missing_step_cannot_pass(self):
         for key, stage in [('source', 'source'), ('design', 'camera'), ('drafts', 'compile'), ('review', 'validate')]:
             card = candidate()

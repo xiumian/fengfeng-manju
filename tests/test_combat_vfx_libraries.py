@@ -42,14 +42,14 @@ class LibraryContracts(unittest.TestCase):
         return entries
 
     def test_all_vfx_entries_and_original_ids_survive(self):
-        entries = self.check_entries('招式特效库', 128, 'VFX-')
+        entries = self.check_entries('招式特效库', 168, 'VFX-')
         ids = {e['id'] for e in entries}
         self.assertTrue({f'VFX-{c:02}{i:02}' for c in range(1, 9) for i in range(1, 7)} <= ids)
-        self.assertEqual(len({e['file'] for e in entries}), 18)
+        self.assertEqual(len({e['file'] for e in entries}), 23)
 
-    def test_action_library_has_nine_concrete_families(self):
-        entries = self.check_entries('打斗编排库', 36, 'ACT-')
-        self.assertEqual(len({e['file'] for e in entries}), 9)
+    def test_action_library_has_twelve_concrete_families(self):
+        entries = self.check_entries('打斗编排库', 66, 'ACT-')
+        self.assertEqual(len({e['file'] for e in entries}), 12)
         for e in entries:
             text = (ROOT / 'references/打斗编排库' / e['file']).read_text(encoding='utf-8')
             self.assertIn('动作链', text)
