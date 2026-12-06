@@ -74,12 +74,12 @@ RULE_VIEWS = {
                      '表现力复核：引用差异，不给空泛分数'),
     },
     'references/layered-sound-design.md': {
-        'action': ('一、先从事件建立真实声源', '四、交接与编译：实际正文保留六项组织'),
+        'action': ('一、先从事件建立真实声源', '四、交接与编译：默认单段声景与可选六项组织'),
         'vfx': ('一、先从事件建立真实声源', '二、把每层写成变化，不是素材名清单',
-                '四、交接与编译：实际正文保留六项组织'),
-        'camera': ('三、同步、主次和跨镜是具体关系', '四、交接与编译：实际正文保留六项组织'),
+                '四、交接与编译：默认单段声景与可选六项组织'),
+        'camera': ('三、同步、主次和跨镜是具体关系', '四、交接与编译：默认单段声景与可选六项组织'),
         'compile': ('二、把每层写成变化，不是素材名清单', '三、同步、主次和跨镜是具体关系',
-                    '配乐主题线：主题、变奏、高潮、让位', '四、交接与编译：实际正文保留六项组织'),
+                    '配乐主题线：主题、变奏、高潮、让位', '四、交接与编译：默认单段声景与可选六项组织'),
         'validate': ('三、同步、主次和跨镜是具体关系', '配乐主题线：主题、变奏、高潮、让位',
                      '五、实际复核与返修'),
     },
@@ -138,13 +138,17 @@ def production_specialty(owner, key, *references):
 
 SPECIALTIES = {
     'microexpression': ('performance', ('references/microexpression-cues.md',)),
+    'drama-staging': ('performance', ('references/drama-staging-library.md',)),
     'vfx-techniques': ('vfx', ('references/vfx-techniques.md',)),
     'realistic-fight': production_specialty('action', 'realistic-fight', 'choreography'),
     'vfx-fight': production_specialty('vfx', 'vfx-fight', 'effect-profiles'),
     'impact-frame': production_specialty('vfx', 'impact-frame', 'frame-construction'),
     'director-handoff': production_specialty('camera', 'director-handoff'),
     'scene-storyboard': production_specialty('camera', 'scene-storyboard', 'view-reconstruction'),
+    'bridge-rescue': ('camera', ('references/troubleshooting-and-bridge.md',)),
     'emotion-expression': production_specialty('performance', 'emotion-expression', 'cue-selection'),
+    'keyframe-prep': ('assets', ('references/keyframe-prep-prompts.md',)),
+    'cast-sheet': ('assets', ('references/project-cast-sheet.md',)),
 }
 
 
@@ -200,7 +204,7 @@ def select_rules(module, events=(), constraints=(), source_text='', specialties=
         files, candidates = library_matches('references/打斗编排库', text)
         paths.extend(files)
     if module == 'vfx':
-        if re.search(r'粒子|碎屑|材质|拖尾|消散|冲击帧|剪影|闪白|火星|烟尘', text):
+        if re.search(r'粒子|碎屑|材质|拖尾|消散|冲击帧|剪影|闪白|火星|烟尘|阵纹|光波|光束|法阵|剑气|巨剑|气浪|电弧|火焰|雷电|护盾|法相', text):
             paths.append('references/vfx-techniques.md')
         files, candidates = library_matches('references/招式特效库', text)
         paths.extend(files)

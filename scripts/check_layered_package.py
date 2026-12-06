@@ -13,7 +13,9 @@ def main():
     active.update(ROOT / path for _, paths in SPECIALTIES.values() for path in paths)
     active.update(ROOT / path for path in DIRECTOR_HANDOFF_METHODS.values())
     active.update(ROOT / path for path in ('SKILL.md', 'references/routing.md', 'references/tool-interface.md',
-                                          'references/vfx-techniques.md', 'references/microexpression-cues.md'))
+                                          'references/vfx-techniques.md', 'references/microexpression-cues.md',
+                                          'references/troubleshooting-and-bridge.md', 'references/drama-staging-library.md',
+                                          'references/keyframe-prep-prompts.md', 'references/project-cast-sheet.md'))
     for file in active:
         if not file.is_file(): errors.append('missing '+str(file));continue
         for target in re.findall(r'\]\(([^)]+)\)',file.read_text(encoding='utf-8')):

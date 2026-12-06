@@ -1,8 +1,8 @@
 {
   "package_name": "fengfeng manju",
-  "distribution_name": "全流程 v9.7.0",
-  "version": "9.7.0",
-  "build_date": "2026-11-30",
+  "distribution_name": "全流程 v9.8.6",
+  "version": "9.8.6",
+  "build_date": "2026-12-05",
   "trigger": "$fengfeng-manju",
   "trigger_aliases": [
     "九宫",

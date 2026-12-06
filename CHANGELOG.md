@@ -1,3 +1,84 @@
+# v9.8.6 — 补齐上段尾帧作多图参考时的「防中后段构图回弹」硬约束（2026-12-05）
+
+- 授权记录：`authorization={explicit:true,user_request:"不是啊会用尾帧肯定是首帧的内容要一样只是换了给机位景别而已 / skill里面的规则也优化一下"}`（承接 Seedance 2.5 实战复盘：上段带动作尾帧挂入多图参考锚定同一时刻时，因写了“延续原构图”导致模型在中后段多人镜回弹复现上段旧画面）。
+- **1. 摄影方法补强（[`references/modules/camera.md`](references/modules/camera.md)）**：在「跨段开场首镜切镜铁律」补齐上段尾帧作参考图约束——禁止写“延续原同框构图”等诱导复现措辞，明确写法为“仅锚定同一时刻的站位方位、服化与光影色调，0秒以切换后的新机位景别承接起拍并随剧情持续推进，中后段不回切、不复现原参考图构图与旧手势”，并在 `【画面底线约束】` 同步附“全段逐镜保持全新构图与动作推进，不复现参考图原画面”。
+- **2. 抽卡急救手册补入第 11 条诊断（[`references/troubleshooting-and-bridge.md`](references/troubleshooting-and-bridge.md)）**：在 AI 视频抽卡高频翻车诊断表新增「中后段突然回弹插回上段尾帧原画面/旧手势」的根因定位与改词处方。
+- **版本同步与验证**：升级版本元数据至 `v9.8.6`（`SKILL.md`、`scripts/workflow.py`、`版本信息.json`、`README-先看.md`），备份原 `v9.8.5` 受改动文件至 `_archive/backup-v9.8.5`；运行全量自动化单测与 `check_layered_package.py` 回归通过（结构与契约校验，不等同实际视频成片验收）。
+
+# v9.8.5 — 补齐跨段续生“0秒首镜主动切镜”铁律，根治非锁首帧连续多段拼剪跳帧（2026-12-05）
+
+- 授权记录：`authorization={explicit:true,user_request:"首帧得要切镜头哦 / 给我输出新的然后把skill的规则修补一下"}`（承接连续多段实战中非锁首帧下段 0 秒沿用上段同景别重画引发跳帧的问题）。
+- **1. 摄影方法新增唯一归属铁律（[`references/modules/camera.md`](references/modules/camera.md)）**：在「画幅方位、切点转场与轴线重建」新增**跨段开场首镜切镜铁律**——连续多段或接续已有片段时，凡未把上段尾帧锁作本段强首帧（仅作全能参考或独立续生），本段 `0秒` 首镜必须主动切镜，与上段尾镜拉开至少 1–2 档景别（如多人中近景 ⇄ 75–85mm 单人特写，或单人特写 ⇄ 35–40mm 关系中景）或直接切正反打/局部动作切点，严禁 0 秒同景别同机位重画造成拼剪跳帧，同时严格继承原 180° 轴线朝向；仅用户明确锁首帧同镜续演时才沿用同景别起幅。
+- **2. 入口、调度与跨段手册单一引用对齐（[`SKILL.md`](SKILL.md)、[`references/routing.md`](references/routing.md)、[`references/troubleshooting-and-bridge.md`](references/troubleshooting-and-bridge.md)）**：在硬红线第 4 条、整集多段并行跨段核对第 4 步与跨段救穿帮底线补齐引用，统一执行口径、不另建第二套默认。
+- **版本同步与验证**：升级版本元数据至 `v9.8.5`（`SKILL.md`、`scripts/workflow.py`、`版本信息.json`、`README-先看.md`），备份原 `v9.8.4` 受改动文件至 `_archive/backup-v9.8.4`；运行全量自动化单测与 `check_layered_package.py` 回归通过（结构与契约校验，不等同实际视频成片验收）。
+
+# v9.8.4 — 移除“默认国风风格化3D”强兜底，改为优先继承当前项目/对话画风或按题材匹配（2026-12-04）
+
+- 授权记录：`authorization={explicit:true,user_request:"把这玩意给我删掉"}`（承接用户要求删除无指定画风时自动回落“国风风格化3D”的默认兜底）。
+- **移除国风硬兜底（[`SKILL.md`](SKILL.md)、[`references/art-style-material-design.md`](references/art-style-material-design.md)）**：删除“无依据时用国风风格化3D”强制默认；改为优先继承当前对话/项目既有画风与实图风格，全新题材无指定时按世界观自然匹配或简短确认，并在常用预设中补入**电影级写实3D**。
+- **版本同步与验证**：升级版本元数据至 `v9.8.4`（`SKILL.md`、`scripts/workflow.py`、`版本信息.json`、`README-先看.md`），备份原 `v9.8.3` 文件；运行全量自动化单测与 `check_layered_package.py` 回归通过。
+
+# v9.8.3 — 全部门 Bug 扫尾修复：消除导演衔接自相矛盾、补齐 8 站新库注册与 `lint_prompt.py` 3 处漏检（2026-12-04）
+
+- 授权记录：`authorization={explicit:true,user_request:"修复"}`（承接全部门规则与脚本深度排查报告的修复指令）。
+- **1. 修复编译部导演衔接自相矛盾（[`references/production-specialties/director-handoff/compile-bridge.md`](references/production-specialties/director-handoff/compile-bridge.md)）**：移除会直接触发 `lint_prompt.py` 报错并导致粉色大象误画的旧指令（“六项音效保留；无对应声源可以无新增”），统一对齐单轨 `【声音】` 实景声与正向静默写法。
+- **2. 修复质检部 `lint_prompt.py` 3 处真实漏检（[`scripts/lint_prompt.py`](scripts/lint_prompt.py)、[`references/tool-interface.md`](references/tool-interface.md)、[`tests/test_lint_prompt.py`](tests/test_lint_prompt.py)）**：
+  - 支持 `秒|s` 时间单位与 `『...』` 引号，防止写 `0.5-2.5s` 时静默绕过说话人音色绑定、越镜与语速检查；
+  - 新增 `【片段时长】` 与 `【总时长】`/目标时长一致性硬报错；
+  - 新增 `360° 整圈环绕` 高崩坏运镜预警与同镜“固定机位 + 主动运镜词”冲突预警。
+- **3. 修复规则分发器 8 站工程新库断联与特效漏发（[`scripts/workflow_rules.py`](scripts/workflow_rules.py)、[`references/specialty-selection.md`](references/specialty-selection.md)）**：将 `v9.8` 新增的 4 份一线实战库（`drama-staging`、`bridge-rescue`、`keyframe-prep`、`cast-sheet`）正式注册入 `SPECIALTIES` 白名单；拓宽特效部 `vfx-techniques.md` 兜底关键词（新增阵纹/光波/光束/法阵/剑气/巨剑/气浪/电弧/火焰/雷电/护盾/法相）。
+- **4. 对齐声音部标题与交付门禁模型表（[`references/layered-sound-design.md`](references/layered-sound-design.md)、[`scripts/workflow_delivery.py`](scripts/workflow_delivery.py)、[`tests/test_layered_sound.py`](tests/test_layered_sound.py)）**：同步更新声音部第 4 节标题及 `RULE_VIEWS` 映射键消除旧六栏误导；`workflow_delivery.py` 的 `MODELS` 补充登记 `keling`、`jimeng`、`vidu`。
+- **5. 补齐剧本部合规预检与资产部实图覆盖硬规（[`references/modules/source.md`](references/modules/source.md)、[`references/modules/assets.md`](references/modules/assets.md)）**：剧本部前置排查未成年/血腥尸体/枪炮涉爆/粗口等过审雷区；资产部明文锁定实图外观与左右肢体伤位强制覆盖旧剧本冲突词。
+- **版本同步与验证**：升级版本元数据至 `v9.8.3`（`SKILL.md`、`scripts/workflow.py`、`版本信息.json`、`README-先看.md`），备份原 `v9.8.2` 文件；运行全量自动化单测与 `check_layered_package.py` 回归通过（结构与契约校验，不等同实际视频成片验收）。
+
+# v9.8.2 — 打斗与特效破除防御过重：写实/高燃分档、Seedance 防糊铁律、合规打击感与台词时码/语速校验（2026-12-04）
+
+- 授权记录：`authorization={explicit:true,user_request:"可以呀"}`（承接用户对打斗与特效模块“防御过重及能力缺口”专项审计方案的确认）。
+- **1. 入口补全打斗与特效直出必读链（[`SKILL.md`](SKILL.md)）**：在路由表与硬红线第 2 条显式补齐 [`references/modules/action.md`](references/modules/action.md)、[`references/vfx-techniques.md`](references/vfx-techniques.md) 与 66/168 双库索引链接，消除直出路线漏读核心打斗与高燃 5 硬构造的隐患。
+- **2. 写实克制档 vs 高燃爽番档分流＋AI 打斗/特效防糊与合规打击感（[`references/modules/action.md`](references/modules/action.md)、[`references/modules/vfx.md`](references/modules/vfx.md)、[`references/production-specialties/impact-frame/guide.md`](references/production-specialties/impact-frame/guide.md)）**：
+  - 明确高燃爽番/奇幻/机甲戏放开使用速度坡道、吃劲顿挫、大几何巨构、极近→极远骤跳与峰值冲击帧，不被写实低烈度格斗克制条款捆死；
+  - 沉淀 Seedance 直投 5 条防糊铁律（贴身衣色+方位双锚定防串人、1v多拆焦防人数漂移、双招对轰锁左右阵营主色+居中炽白交界线防脏屏、单镜单阶段突变防吞层、用碎甲/火花/电弧/碎晶/犁地/裂墙替代血腥涉爆实现过审高燃打击感）。
+- **3. 清理打斗专项旧版“六项音效”口径残留（[`references/production-specialties/realistic-fight/guide.md`](references/production-specialties/realistic-fight/guide.md)、[`references/production-specialties/vfx-fight/guide.md`](references/production-specialties/vfx-fight/guide.md)）**：全部对齐单轨默认 `【声音】` 单段声景，显式要求分轨时兼容六项 `【音效】`。
+- **4. 硬质检脚本补齐单镜台词越镜拦截与语速预警（[`scripts/lint_prompt.py`](scripts/lint_prompt.py)、[`references/tool-interface.md`](references/tool-interface.md)、[`tests/test_lint_prompt.py`](tests/test_lint_prompt.py)）**：自动拦截台词起止秒数越出所属镜头边界（显式标注跨镜延续除外），并在单镜台词密度超过 `6.8 字/秒` 时发出抢词/糊嘴预警，同时覆盖完整单轨与极简直投档。
+- **版本同步与验证**：升级版本元数据至 `v9.8.2`（`SKILL.md`、`scripts/workflow.py`、`版本信息.json`、`README-先看.md`），备份原 `v9.8.1` 文件；运行全量自动化单测与 `check_layered_package.py` 回归通过（结构与契约校验，不等同实际视频成片验收）。
+
+# v9.8.1 — 根治多镜头“全固定机位”保守惯性：补齐动静配比纪律、文戏范例动静升级与 `lint_prompt.py` 静态占比预警（2026-12-04）
+
+- 授权记录：`authorization={explicit:true,user_request:"我要你做的就是找出是什么问题如果是skill问题直接改善skilL如果是我给的剧本原因的花你也要和我说一下"}`（承接实战复盘发现室内多镜头段固定机位占比高达 87.5% 的问题）。
+- **1. 摄影动静配比与 6 类必动转折节点（[`references/modules/camera.md`](references/modules/camera.md)、[`SKILL.md`](SKILL.md)）**：明确“单镜限 1 种主运镜 ≠ 全段全写固定机位”，设定常规多镜头（≥5 镜）固定机位参考上限（情感对话文戏约 ≤50%、奇观/喜剧反差/动作特效段约 ≤35%–40%，用户明确要求全程固定或短补镜除外），并列出揭秘亮相、震惊/压迫转折、蓄势预告、动作位移抢夺、气浪尺度爆发、段尾/集尾强钩子 6 类优先配单一主运镜的节点。
+- **2. 打破文戏示范“100% 全固定”锚定（[`examples/sd-single-track-drama-v9.8.txt`](examples/sd-single-track-drama-v9.8.txt)）**：将文戏标杆范例从 5/5 全固定升级为 3 镜稳固定 + 2 镜克制单一电影运镜（镜 3 极慢前推压迫、镜 5 极慢后拉微升留白），直观示范文戏动静节奏。
+- **3. 质检脚本新增固定机位占比预警（[`scripts/lint_prompt.py`](scripts/lint_prompt.py)、[`references/tool-interface.md`](references/tool-interface.md)、[`tests/test_lint_prompt.py`](tests/test_lint_prompt.py)）**：自动统计 `static_shot_count` 与 `static_shot_ratio`，当多镜头片段（≥5 镜且非一镜到底）固定机位占比 ≥65% 时输出明确 Warning 提醒复核，并补齐单测。
+- **版本同步与验证**：升级版本元数据至 `v9.8.1`（`SKILL.md`、`scripts/workflow.py`、`版本信息.json`、`README-先看.md`），备份原 `v9.8.0` 受改动文件；运行全量自动化单测、`check_layered_package.py` 与双标杆示范 `lint_prompt.py` 回归通过（结构与契约校验，不等同实际视频成片验收）。
+
+# v9.8.0 — 补齐五大一线实战闭环：抽卡急救与防跳帧、文戏调度库、垫图联动、剧组资产卡与短补镜极简档（2026-12-04）
+
+- 授权记录：`authorization={explicit:true,user_request:"你补全一下吧"}`（承接对当前技能在真人情感文戏、补镜救穿帮、垫图前置、短补镜极简格式与跨集防失忆五块短板的系统体检）。
+- **1. 新增抽卡急救与跨段救穿帮实战手册（[`references/troubleshooting-and-bridge.md`](references/troubleshooting-and-bridge.md)）**：沉淀跨段接驳防跳帧 5 招（区分不支持首尾帧纯特写插镜、动作切点局部桥接、首尾帧直连/三镜桥接与空镜声桥）及 AI 视频抽卡 10 大高频翻车急救诊断表。
+- **2. 新增文戏冲突调度库与真人微表演词库（[`references/drama-staging-library.md`](references/drama-staging-library.md)）＋真人年代情感标杆示范（[`examples/sd-single-track-drama-v9.8.txt`](examples/sd-single-track-drama-v9.8.txt)）**：补齐 10 类高频文戏调度原型（`DRM-01`–`DRM-10`）与 6 通道高执行度可拍微表演替换词，平衡原有“重武戏特效、轻真人情感文戏”结构。
+- **3. 新增视频前垫图与关键帧生图联动规范（[`references/keyframe-prep-prompts.md`](references/keyframe-prep-prompts.md)）**：建立角色定妆、场景空镜、单镜首帧与反打特写延续 4 类纯中文静态出图结构，锁定画幅、光向、伤势左右侧及语义化 `@资产名` 交接。
+- **4. 新增剧组资产记忆卡与跨集防失忆协议（[`references/project-cast-sheet.md`](references/project-cast-sheet.md)）**：提供连续多段/多集复用的极轻量 Markdown 资产台账（角色形象 `@图` + `@音色` + 动态伤势状态 + 场景左右地标 + 段尾交接流水），并接入 [`references/routing.md`](references/routing.md) 整集多段并行锁底流程。
+- **5. 新增短补镜极简直投档与多平台适配（[`references/model-delivery.md`](references/model-delivery.md)、[`scripts/lint_prompt.py`](scripts/lint_prompt.py)、[`references/tool-interface.md`](references/tool-interface.md)）**：为 3–6 秒单/双镜补镜及轻量入口提供 4 块高密度 Compact Patch 极简直投格式与主流模型适配速查，`lint_prompt.py` 新增 `--compact` 校验开关及配套单测。
+- **入口接线与验证**：同步更新 [`SKILL.md`](SKILL.md)、[`README-先看.md`](README-先看.md)、[`references/modules/compile.md`](references/modules/compile.md)、[`scripts/export_text_rules.py`](scripts/export_text_rules.py)、[`scripts/check_layered_package.py`](scripts/check_layered_package.py)、[`scripts/workflow.py`](scripts/workflow.py) 与 [`版本信息.json`](版本信息.json) 至 `v9.8.0`；运行全量自动化单测、`check_layered_package.py` 与双标杆示范 `lint_prompt.py` 回归通过（结构与契约校验，不等同实际成片验收）。
+
+# v9.7.2 — 取消顶部重复【参考素材绑定】，资产直绑入【场景与资产】并防漏绑说话人音色（2026-12-03）
+
+- 授权记录：`authorization={explicit:true,user_request:"对呀我觉得可以直接绑定呀，然后还有一个问题就算有需要人物讲话的时候也要做标注不然忘记绑定了 / 不是啊就比如我要绑定a的人物资产的时候这一段这个人有说话在后面加一个音色资产就好了"}`。
+- **资产绑定精简归口（[`references/video-prompt-template.txt`](references/video-prompt-template.txt)、[`SKILL.md`](SKILL.md)、[`references/model-delivery.md`](references/model-delivery.md)、[`references/modules/compile.md`](references/modules/compile.md)、[`examples/sd-single-track-combat-v9.5.txt`](examples/sd-single-track-combat-v9.5.txt)）**：
+  - 移除顶部独立的 `【参考素材绑定】` 栏目，直接将语义化 `@...` 参考素材合并绑定在 `━━━━━━━━━━ 场景与资产 ━━━━━━━━━━` 对应条目中（`【场景设定】`、`【角色设定】`、`【群体角色设定】`、`【道具／武器设定】`）；跨类参考（首帧图/参考运镜视频/画风图）放入可选 `【其他参考素材】`（无则删除）。
+  - **说话人音色绑定规则**：凡本段有台词/说话的角色，必须在 `【角色设定】` 其人物资产后紧跟追加音色资产（如 `沈砚（@沈砚角色图）（@沈砚音色）：...`），没说话的角色只绑外观图，防遗漏绑定声音。
+  - **时间轴与片段设定禁 `@...`**：`━━━━━━━━━━ 片段设定 ━━━━━━━━━━` 与 `━━━━━━━━━━ 逐镜时间轴 ━━━━━━━━━━`（所有时间戳镜头的画面、台词与声音）一律直呼名称，严禁再夹带 `@...` 资产索引。
+- **硬质检脚本升级（[`scripts/lint_prompt.py`](scripts/lint_prompt.py)、[`references/tool-interface.md`](references/tool-interface.md)、[`tests/test_lint_prompt.py`](tests/test_lint_prompt.py)）**：
+  - 阻断顶部冗余 `【参考素材绑定】`、全局设定/片段设定/逐镜时间戳内的 `@...` 泄漏、纯数字编号（`@图1`）及多同类型资产挤同行（允许同一角色同行带 1 项人物图 + 1 项音色资产）；
+  - 自动解析逐镜 `【台词】` 中的所有说话人，在多模态稿件中若任一说话人漏绑音色资产即直接报错提醒补齐。
+- **版本同步与验证**：升级版本元数据至 `v9.7.2`（`SKILL.md`、`scripts/workflow.py`、`版本信息.json`），同步更新 `tests/test_layering.py` 模板哈希锁与断言；运行全量自动化单测、`check_layered_package.py` 与范例 `lint_prompt.py` 实测通过（结构与契约校验，不等同模型实测成片验收）。
+
+# v9.7.1 — 资产 `@...` 索引仅限开头绑定，严禁带入后续设定栏与逐镜时间戳（2026-12-03）
+
+- 授权记录：`authorization={explicit:true,user_request:"skilll中现在不止在开头了资产索引后面一直又，你能不能解决一下在时间戳里面可以不要有"}`。
+- **统一规则口径与模板（[`SKILL.md`](SKILL.md)、[`references/model-delivery.md`](references/model-delivery.md)、[`references/video-prompt-template.txt`](references/video-prompt-template.txt)、[`references/modules/compile.md`](references/modules/compile.md)）**：明确 `@...` 参考素材索引仅在开头 `【参考素材绑定】` 集中声明一次（每项独占一行），后续 `【场景与资产】`、`【片段设定】` 与 `━━━━━━━━━━ 逐镜时间轴 ━━━━━━━━━━`（所有时间戳镜头的画面、台词与声音）一律直呼角色/场景/道具名，严禁重复夹带 `@...` 索引；同步清理 [`examples/sd-single-track-combat-v9.5.txt`](examples/sd-single-track-combat-v9.5.txt) 在 `【场景与资产】` 中残留的重复 `@...` 标记。
+- **硬质检脚本拦截（[`scripts/lint_prompt.py`](scripts/lint_prompt.py)、[`references/tool-interface.md`](references/tool-interface.md)、[`tests/test_lint_prompt.py`](tests/test_lint_prompt.py)）**：`lint_prompt.py` 新增两处硬拦截——逐镜时间戳正文出现任何 `@...` 索引直接报错阻断，`【参考素材绑定】` 之后的设定栏目重复出现 `@...` 索引同样报错阻断，并新增对应单元测试。
+- **版本同步与验证**：升级版本元数据至 `v9.7.1`（`SKILL.md`、`scripts/workflow.py`、`版本信息.json`），同步更新 `tests/test_layering.py` 模板哈希锁；运行全量自动化单测、`check_layered_package.py` 与范例 `lint_prompt.py` 实测通过（结构与契约校验，不等同模型实测成片验收）。
+
 # v9.7.0 — 新增 0.2 秒终稿硬质检 `lint_prompt.py` 与整集多段并行规范（2026-11-30）
 
 - 授权记录：`authorization={explicit:true,user_request:"可以"}`（承接用户确认“0.2 秒自动安检脚本 + 整集多段并行”解决整集跑脚本耗时过长问题）。

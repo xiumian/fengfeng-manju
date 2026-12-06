@@ -156,10 +156,11 @@ class InstructionContracts(unittest.TestCase):
         self.assertEqual(rules[path], template)
         self.assertEqual(packet['receipt']['rules_hash'], w.fingerprint(packet['rules']))
         for heading in ['【项目名称】：[填写名称]', '━━━━━━━━━━ 全局设定 ━━━━━━━━━━',
-                        '【参考素材绑定】', '━━━━━━━━━━ 场景与资产 ━━━━━━━━━━',
+                        '━━━━━━━━━━ 场景与资产 ━━━━━━━━━━', '【场景设定】', '【角色设定】',
                         '━━━━━━━━━━ 片段设定 ━━━━━━━━━━', '━━━━━━━━━━ 逐镜时间轴 ━━━━━━━━━━',
                         '【台词】〔无则删除〕', '【声音】']:
             self.assertIn(heading, template)
+        self.assertNotIn('【参考素材绑定】', template)
         for backstage in ['动态元素复核', '完成检查', '仅供抽帧']:
             self.assertNotIn(backstage, template)
         tail = template.split('【高位定场延续】', 1)
@@ -181,10 +182,12 @@ class InstructionContracts(unittest.TestCase):
         template = (ROOT / 'references/video-prompt-template.txt').read_text(encoding='utf-8')
         global_part, timeline = template.split('━━━━━━━━━━ 逐镜时间轴 ━━━━━━━━━━', 1)
         self.assertEqual(hashlib.sha256(global_part.encode()).hexdigest(),
-                         'eb63d01f5293ea86af0ae08f7219bdc2c2a1f0f5affb1c4a32a4d266f2fe170f')
+                         '333a8d7f29afabba4c19574abe4d549f05cd287149589730427dcd7a2e6a6064')
         self.assertIn('无背景音乐，无配乐', global_part)
         self.assertIn('语义化名称标注', global_part)
-        self.assertIn('每项资产独占一行', global_part)
+        self.assertIn('每个角色独占一行', global_part)
+        self.assertIn('追加音色资产（@角色名音色）', global_part)
+        self.assertIn('不再重复夹带@资产索引', timeline)
         for form in ['【摄影】', '【画面与动作】', '【镜间衔接】', '先以[身体动作',
                      '景别：', '运镜：', '发声设计：']:
             self.assertNotIn(form, timeline)

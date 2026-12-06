@@ -35,7 +35,7 @@ class LayeredSound(unittest.TestCase):
             c = w.context(t, m, p); rules = {r['path']: r['text'] for r in c['rules']}
             self.assertTrue(PATH in rules, m)
             cue = {'sound':'连镜对照', 'action':'真实声源', 'vfx':'把每层写成变化',
-                   'camera':'同步、主次和跨镜', 'compile':'实际正文保留六项组织', 'validate':'实际复核与返修'}[m]
+                   'camera':'同步、主次和跨镜', 'compile':'默认单段声景与可选六项组织', 'validate':'实际复核与返修'}[m]
             self.assertIn(cue,rules[PATH],m)
             if m == 'sound':
                 self.assertEqual(rules[PATH], (ROOT / PATH).read_text(encoding='utf-8'))

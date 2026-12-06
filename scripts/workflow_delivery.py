@@ -2,7 +2,14 @@
 import math
 import re
 
-MODELS = {'seedance-2.0': (4, 15), 'seedance-2.5': (4, 30), 'runway-gen4': (5, 10)}
+MODELS = {
+    'seedance-2.0': (4, 15),
+    'seedance-2.5': (4, 30),
+    'runway-gen4': (5, 10),
+    'keling': (3, 10),
+    'jimeng': (3, 10),
+    'vidu': (3, 10),
+}
 
 
 def check_delivery(value):

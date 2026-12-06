@@ -14,6 +14,10 @@
 | director-handoff | camera | [导演衔接](production-specialties/director-handoff/guide.md)；同一事件给 source、compile、validate 下发对应短页 | 多段续戏、采用尾帧、多人换位或关键决定要从拆戏一直保到直投稿。无外部运行要求，不增设工序 |
 | scene-storyboard | camera | [跨风格分镜](production-specialties/scene-storyboard/guide.md)＋空间状态与预算 | 有拍法选择、线索揭示、多人或动作交接时，需要确定每镜拍什么、什么时候切或留，以及换角度后谁看得见 |
 | emotion-expression | performance | [近景表情与情绪转折](production-specialties/emotion-expression/guide.md)＋可见线索选择 | 表情起落、听者改变决定、动作持续时的可见反应；关注变化，不必和一般 microexpression 同报 |
+| drama-staging | performance | [文戏冲突调度库](drama-staging-library.md) | 情感/年代/悬疑/喜剧等非打斗核心文戏调度原型与高执行度微表演视觉替换词 |
+| bridge-rescue | camera | [抽卡急救与跨段救穿帮](troubleshooting-and-bridge.md) | 跨段尾帧接驳防跳帧、局部特写动作桥或抽卡翻车单点修词 |
+| keyframe-prep | assets | [垫图与关键帧生图联动](keyframe-prep-prompts.md) | 由分镜反推角色定妆、场景空镜、单镜首帧与反打特写垫图生图词 |
+| cast-sheet | assets | [剧组资产记忆卡](project-cast-sheet.md) | 跨段/跨集长篇制作统一维护角色 `@图`、`@音色`、伤势左右与地标台账 |
 
 在现有 requirements 单项中增加可选 `specialties` 数组，例如原文为“她接过信，神色如常。”：
 
