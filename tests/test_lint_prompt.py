@@ -263,16 +263,160 @@ class LintPromptTests(unittest.TestCase):
     def test_warns_on_over_static_multi_shot_pacing(self):
         drama_text = (ROOT / "examples/sd-single-track-drama-v9.8.txt").read_text(encoding="utf-8")
         all_static = drama_text.replace(
+            "机位随周沉艰难吐字极缓微推，略带微俯视角度（延续画左上方视线压迫）。",
+            "固定机位，略带微俯视角度（延续画左上方视线压迫）。",
+        ).replace(
             "略带微仰视角度（承接下方仰望视线），机位随林晚俯身压近极慢前推。",
             "固定机位，略带微仰视角度（承接下方仰望视线）。",
         ).replace(
-            "踩周沉双手合拢贴面的动作切点自然切回双人关系，机位极慢后拉微升，逐步带出老屋泛黄旧墙与暗红花布沙发的压抑留白。",
+            "踩周沉双手合拢贴面的动作切点自然切回双人关系，机位极慢后拉，逐步带出老屋泛黄旧墙与暗红花布沙发的压抑留白。",
             "固定机位，踩周沉双手合拢贴面的动作切点自然切回双人关系。",
         )
         res = lp.lint_prompt_text(all_static, expected_duration=15)
         self.assertTrue(res["ok"], res)
         self.assertEqual(res["stats"]["static_shot_count"], 5)
         self.assertIn("固定机位占比偏高", "\n".join(res["warnings"]))
+
+    def test_blocks_untagged_prop_and_allows_pure_text_to_video(self):
+        untagged_prop = VALID_PROMPT.replace(
+            "━━━━━━━━━━ 片段设定 ━━━━━━━━━━",
+            "【道具／武器设定】\n冷钢直剑：暗黑直刃，剑鞘带细铜纹。\n\n━━━━━━━━━━ 片段设定 ━━━━━━━━━━",
+        )
+        res_bad = lp.lint_prompt_text(untagged_prop, expected_duration=10)
+        self.assertFalse(res_bad["ok"])
+        self.assertIn("缺少语义化 @ 资产绑定", "\n".join(res_bad["errors"]))
+
+        tagged_prop = VALID_PROMPT.replace(
+            "━━━━━━━━━━ 片段设定 ━━━━━━━━━━",
+            "【道具／武器设定】\n冷钢直剑（@冷钢直剑图）：暗黑直刃，剑鞘带细铜纹。\n\n━━━━━━━━━━ 片段设定 ━━━━━━━━━━",
+        )
+        res_ok = lp.lint_prompt_text(tagged_prop, expected_duration=10)
+        self.assertTrue(res_ok["ok"], res_ok)
+
+        pure_t2v = (
+            VALID_PROMPT.replace("（@暗夜古巷图）", "")
+            .replace("（@林恩设定图）（@林恩音色）", "")
+        )
+        res_t2v = lp.lint_prompt_text(pure_t2v, expected_duration=10)
+        self.assertTrue(res_t2v["ok"], res_t2v)
+        self.assertEqual(res_t2v["stats"]["asset_binding_tags"], 0)
+
+    def test_external_short_patch_template_and_prop_tag_enforcement(self):
+        ext_patch = """【画幅与时长】：9:16｜4秒（连续单镜｜替换坏镜）
+
+【画面锁底】
+严格继承外片截图的午后窗边暖自然光、胶片微颗粒与浅景深质感，不另起炉灶。
+
+【资产绑定】
+客厅茶几区（@外片前镜截图）：虚化玻璃茶几与浅米色沙发，仅锚定同刻影调与服化，不复现原构图。
+王铁岚（@王铁岚造型图）（@王铁岚音色）：墨绿衬衫配米色针织开衫，严守外片居画左面向画右视线。
+录音笔（@录音笔图）：黑色长条外壳带绿色液晶屏，平放于玻璃茶几前侧。
+
+【镜头正文】
+——0—4秒：【拇指按停录音笔微距】
+9:16 85 mm 局部微距特写，固定机位。画左上方王铁岚戴金表的右手稳稳探入画中，拇指干脆按在录音笔黑色侧键上，绿屏微光随之暗下，玻璃桌面映出指节与茶杯边缘倒影。
+
+【台词】
+1.2—3.2秒 王铁岚（低冷沉稳，同场画外对白）：“录够了，收起来吧。”
+
+【声音与底线】
+【声音】室内午后极静，袖口轻擦空气后按键发出清脆咔哒一声，低冷女声紧接响起。
+【底线】外片光影质感、服化金表、录音笔外观与 180° 方位一致，固定机位不复现原截图整幅构图。无背景音乐，无配乐，无字幕，无水印。
+"""
+        ok_res = lp.lint_compact_prompt_text(ext_patch, expected_duration=4, required_dialogues=["录够了，收起来吧。"])
+        self.assertTrue(ok_res["ok"], ok_res)
+        self.assertEqual(ok_res["stats"]["asset_binding_lines"], 3)
+        self.assertEqual(ok_res["stats"]["asset_binding_tags"], 4)
+
+        missing_prop_tag = ext_patch.replace("录音笔（@录音笔图）", "录音笔")
+        res_no_prop = lp.lint_compact_prompt_text(missing_prop_tag, expected_duration=4)
+        self.assertFalse(res_no_prop["ok"])
+        self.assertIn("缺少语义化 @ 资产绑定", "\n".join(res_no_prop["errors"]))
+
+        leaked_lock = ext_patch.replace("外片截图的午后窗边", "外片截图（@外片前镜截图）的午后窗边")
+        res_lock = lp.lint_compact_prompt_text(leaked_lock, expected_duration=4)
+        self.assertFalse(res_lock["ok"])
+        self.assertIn("【画面锁底】禁止出现资产索引", "\n".join(res_lock["errors"]))
+
+    def test_blocks_shared_visual_asset_across_roles_scene_and_other_refs(self):
+        shared_roles = VALID_PROMPT.replace(
+            "暴雨夜青石板古巷（@暗夜古巷图）：湿润窄巷与左侧暖黄灯笼。",
+            "暴雨夜青石板古巷（@同框尾帧图）：湿润窄巷与左侧暖黄灯笼。",
+        ).replace(
+            "林恩（@林恩设定图）（@林恩音色）：黑衣剑客，手持冷钢直剑，音色低沉冷峻。",
+            "林恩（@同框尾帧图）（@林恩音色）：黑衣剑客，手持冷钢直剑，音色低沉冷峻。\n"
+            "黑衣刺客（@同框尾帧图）：潜伏巷口的敌手。\n\n"
+            "【其他参考素材】\n（@同框尾帧图）：衔接上段尾帧。",
+        )
+        res_bad = lp.lint_prompt_text(shared_roles, expected_duration=10)
+        self.assertFalse(res_bad["ok"])
+        joined = "\n".join(res_bad["errors"])
+        self.assertIn("不同角色共用了同一张参考图", joined)
+        self.assertIn("场景与角色共用了同一张参考图", joined)
+        self.assertIn("重复套用到了角色/场景条目", joined)
+
+        res_override = lp.lint_prompt_text(shared_roles, expected_duration=10, allow_shared_asset=True)
+        self.assertTrue(res_override["ok"], res_override)
+
+        compact_shared = """【画幅与时长】：9:16｜4秒（连续单镜）
+【资产绑定】
+客厅（@同框截图）：暖光客厅。
+王铁岚（@同框截图）（@王铁岚音色）：草帽。
+【镜头正文】
+——0—4秒：【特写】
+85 mm 固定机位特写，王铁岚轻抬下巴开口。
+【台词】
+1.0—2.2秒 王铁岚（冷淡，画内对白）：“不换。”
+【声音与底线】
+【声音】室内极静，清亮女声响起。
+【底线】光影一致，固定机位。无背景音乐，无配乐，无字幕，无水印。
+"""
+        res_c_bad = lp.lint_compact_prompt_text(compact_shared, expected_duration=4)
+        self.assertFalse(res_c_bad["ok"])
+        self.assertIn("共用了同一张参考图", "\n".join(res_c_bad["errors"]))
+        res_c_ok = lp.lint_compact_prompt_text(compact_shared, expected_duration=4, allow_shared_asset=True)
+        self.assertTrue(res_c_ok["ok"], res_c_ok)
+
+    def test_warns_tail_ref_first_frame_snapback_when_shot1_stays_medium_wide(self):
+        with_tail_medium = VALID_PROMPT.replace(
+            "林恩（@林恩设定图）（@林恩音色）：黑衣剑客，手持冷钢直剑，音色低沉冷峻。",
+            "林恩（@林恩设定图）（@林恩音色）：黑衣剑客，手持冷钢直剑，音色低沉冷峻。\n\n"
+            "【其他参考素材】\n（@上段尾帧站位图）：仅锚定相对站位与光影，不作0秒首帧。",
+        ).replace(
+            "低位过肩中全景，固定机位。林恩右脚沉踏积水，右手扣紧剑柄。",
+            "35mm斜前方双人中景，固定机位。林恩右脚沉踏积水，右手扣紧剑柄。",
+        )
+        res_warn = lp.lint_prompt_text(with_tail_medium, expected_duration=10)
+        self.assertTrue(res_warn["ok"], res_warn)
+        self.assertTrue(any("吸附成 0 秒首帧" in w for w in res_warn["warnings"]), res_warn["warnings"])
+
+        with_tail_closeup = with_tail_medium.replace(
+            "35mm斜前方双人中景，固定机位。",
+            "85mm局部手部特写，固定机位。",
+        )
+        res_clean = lp.lint_prompt_text(with_tail_closeup, expected_duration=10)
+        self.assertTrue(res_clean["ok"], res_clean)
+        self.assertFalse(any("吸附成 0 秒首帧" in w for w in res_clean["warnings"]), res_clean["warnings"])
+
+    def test_compact_mode_warns_camera_conflict_360_and_tail_ref_snapback(self):
+        bad_compact = """【画幅与时长】：9:16｜4秒（连续单镜）
+【资产绑定】
+客厅（@客厅场景图）：暖光客厅。
+王铁岚（@王铁岚角色图）：草帽。
+外片参考帧（@外片前镜截图）：仅锚定服化影调，不作0秒首帧。
+【镜头正文】
+——0—4秒：【错误示范】
+35 mm 双人中景，固定机位并360度环绕急速前推，两人同框站立。
+【声音与底线】
+【声音】室内极静。
+【底线】光影一致。无背景音乐，无配乐，无字幕，无水印。
+"""
+        res = lp.lint_compact_prompt_text(bad_compact, expected_duration=4)
+        self.assertTrue(res["ok"], res)
+        joined_w = "\n".join(res["warnings"])
+        self.assertIn("360度", joined_w)
+        self.assertIn("同时出现固定机位与主动运镜词", joined_w)
+        self.assertIn("吸附成 0 秒首帧", joined_w)
 
     def test_bundled_single_track_examples_pass_linter(self):
         combat_text = (ROOT / "examples/sd-single-track-combat-v9.5.txt").read_text(encoding="utf-8")
@@ -288,7 +432,7 @@ class LintPromptTests(unittest.TestCase):
         )
         self.assertTrue(res_d["ok"], res_d)
         self.assertEqual(res_d["warnings"], [], res_d)
-        self.assertEqual(res_d["stats"]["static_shot_count"], 3)
+        self.assertEqual(res_d["stats"]["static_shot_count"], 2)
         self.assertEqual(res_d["stats"]["speaking_characters"], ["林晚", "周沉"])
 
 

@@ -49,6 +49,7 @@ UNFILLED_PLACEHOLDERS = (
 
 NUMERIC_ASSET_RE = re.compile(r"@(?:图|视频|音频|图片|素材)\s*\d+")
 ASSET_TAG_RE = re.compile(r"(?<![A-Za-z0-9._%+-])@[^\s）)》】、，,；;：:]+")
+ASSET_SUBHEADING_RE = re.compile(r"^【[^】]+】(?:\s*〔[^〕]*〕)?$")
 VOICE_ASSET_RE = re.compile(r"(?:音色|音频|语音|声音|配音|声线)")
 DIALOGUE_SPEAKER_RE = re.compile(
     r"^(?:\d+(?:\.\d+)?\s*(?:秒|s)?\s*[—–\-~～至到]\s*\d+(?:\.\d+)?\s*(?:秒|s)\s+)?([^\s（(：:「『“\"【\[]+?)\s*(?:[（(][^）)]*[）)])?\s*[：:]\s*[“\"「『]",
@@ -74,6 +75,13 @@ DIALOGUE_TIMING_RE = re.compile(
 )
 SPOKEN_CHAR_RE = re.compile(r"[\u4e00-\u9fffA-Za-z0-9]")
 CROSS_SHOT_CUE_RE = re.compile(r"(?:延续|跨镜)")
+TAIL_BLOCKING_REF_RE = re.compile(r"(?:尾帧|站位|同框|不作\s*0?\s*秒?首帧|不做\s*0?\s*秒?首帧|切景别)")
+LOCKED_FIRST_FRAME_RE = re.compile(r"(?:锁作首帧|锁首帧|作为\s*0\s*秒首帧|锁为首帧|首帧同镜续演)")
+STRONG_CUT_SHOT1_RE = re.compile(
+    r"(?:特写|微距|过肩|反打|单人近景|单人中近景|单人特写|局部|手部|75\s*mm|85\s*mm|100\s*mm|135\s*mm)",
+    re.I,
+)
+WIDE_MULTI_SHOT1_RE = re.compile(r"(?:中景|中全景|全景|双人|三人|多人|同框|拉宽)")
 
 
 def _check_shot_dialogues(
@@ -146,6 +154,7 @@ def lint_prompt_text(
     required_dialogues: list[str] | None = None,
     allow_bgm: bool = False,
     relative_timing: bool = False,
+    allow_shared_asset: bool = False,
 ) -> dict:
     errors: list[str] = []
     warnings: list[str] = []
@@ -194,17 +203,36 @@ def lint_prompt_text(
     asset_lines = 0
     asset_tag_count = 0
     asset_raw_lines: list[str] = []
+    untagged_asset_lines: list[tuple[int, str]] = []
+    current_sub = ""
+    role_visual_counts: dict[str, int] = {}
+    scene_visual_tags: set[str] = set()
+    other_visual_tags: set[str] = set()
+    other_ref_lines: list[str] = []
     if asset_block:
         for line_no, raw_line in enumerate(asset_block.splitlines(), 1):
             line = raw_line.strip()
             if not line:
                 continue
             asset_raw_lines.append(line)
+            if ASSET_SUBHEADING_RE.match(line):
+                current_sub = line
+                continue
             tags = ASSET_TAG_RE.findall(line)
             if not tags:
+                untagged_asset_lines.append((line_no, line))
                 continue
             asset_lines += 1
             asset_tag_count += len(tags)
+            visual_tags = [t for t in tags if not VOICE_ASSET_RE.search(t)]
+            if "角色设定" in current_sub and "群体" not in current_sub:
+                for vt in visual_tags:
+                    role_visual_counts[vt] = role_visual_counts.get(vt, 0) + 1
+            elif "场景设定" in current_sub:
+                scene_visual_tags.update(visual_tags)
+            elif "其他参考素材" in current_sub:
+                other_visual_tags.update(visual_tags)
+                other_ref_lines.append(line)
             if NUMERIC_ASSET_RE.search(line):
                 errors.append(f"【场景与资产】第{line_no}行使用了纯数字编号（如@图1），请改为语义化名称：{line}")
             if len(tags) > 2:
@@ -217,6 +245,29 @@ def lint_prompt_text(
                     errors.append(
                         f"【场景与资产】第{line_no}行包含多项同类型资产，须每项主体独占一行（仅允许同一角色同行带人物资产+音色资产）：{line}"
                     )
+        if asset_tag_count > 0 and untagged_asset_lines:
+            for line_no, line in untagged_asset_lines:
+                errors.append(
+                    f"【场景与资产】第{line_no}行条目缺少语义化 @ 资产绑定（如（@名称图））；"
+                    f"多模态模式下所有列入资产栏的场景、角色、群体与道具均须带 @（若无对应资产图请勿单列，改写入逐镜正文）：{line}"
+                )
+        if not allow_shared_asset:
+            for tag, count in role_visual_counts.items():
+                if count >= 2:
+                    errors.append(
+                        f"【角色设定】有 {count} 个不同角色共用了同一张参考图（{tag}）；"
+                        "默认须“专图专用”让每个角色各绑专属 @角色名角色图，上段尾帧/同框截图单列至【其他参考素材】（仅用户明确全员共用单图时加 --allow-shared-asset）"
+                    )
+            for tag in sorted(scene_visual_tags & set(role_visual_counts)):
+                errors.append(
+                    f"【场景与资产】场景与角色共用了同一张参考图（{tag}）；"
+                    "请“专图专用”分开绑定（场景绑 @场景图、角色各自绑 @角色图，首帧/尾帧截图单列进【其他参考素材】）"
+                )
+            for tag in sorted(other_visual_tags & (scene_visual_tags | set(role_visual_counts))):
+                errors.append(
+                    f"【场景与资产】将【其他参考素材】中的“{tag}”重复套用到了角色/场景条目；"
+                    "尾帧/同框图请单独保留在【其他参考素材】，角色与场景各自绑定专属 @名称图"
+                )
 
     segment_block = _extract_block(
         text,
@@ -402,6 +453,24 @@ def lint_prompt_text(
             "请复核揭秘、震惊、蓄势、触发、爆发或尾镜钩子是否可改为单一主运镜（如缓推、骤推、侧跟、后拉或小幅弧绕）"
         )
 
+    # 6d. Tail/blocking reference first-frame snapback risk warning
+    has_nonlocked_tail_ref = any(
+        TAIL_BLOCKING_REF_RE.search(rl) and not LOCKED_FIRST_FRAME_RE.search(rl)
+        for rl in other_ref_lines
+    )
+    if has_nonlocked_tail_ref and shots:
+        first_body = "\n".join(shots[0]["lines"])
+        first_visual = first_body
+        for cut_marker in ("【台词】", "【声音】", "【音效】"):
+            pos = first_visual.find(cut_marker)
+            if pos != -1:
+                first_visual = first_visual[:pos]
+        if WIDE_MULTI_SHOT1_RE.search(first_visual) and not STRONG_CUT_SHOT1_RE.search(first_visual):
+            warnings.append(
+                "【其他参考素材】挂入尾帧/站位参考图且不作0秒首帧，但第 1 镜仍偏同框中全景（易被模型直接吸附成 0 秒首帧）；"
+                "建议 0 秒直接切 75–85mm 局部/单人特写或反打过肩彻底拉开构图，或移除该尾帧参考"
+            )
+
     # 7. Required dialogue verbatim check
     for line in required_dialogues or []:
         if line and line not in text:
@@ -429,8 +498,9 @@ def lint_compact_prompt_text(
     required_dialogues: list[str] | None = None,
     allow_bgm: bool = False,
     relative_timing: bool = False,
+    allow_shared_asset: bool = False,
 ) -> dict:
-    """Fast deterministic linter for Compact Patch Mode (3-6s short cutaway/bridge prompts)."""
+    """Fast deterministic linter for Compact Patch Mode (3-8s external-footage short cutaway/bridge prompts)."""
     errors: list[str] = []
     warnings: list[str] = []
 
@@ -448,21 +518,36 @@ def lint_compact_prompt_text(
         if ph in text:
             errors.append(f"检测到未清理的模板占位符：{ph}")
 
+    lock_block = _extract_block(text, "【画面锁底】", ("【资产绑定】", "【镜头正文】", "【声音与底线】"))
+    if lock_block:
+        lock_tags = ASSET_TAG_RE.findall(lock_block)
+        if lock_tags:
+            errors.append(
+                f"【画面锁底】禁止出现资产索引（{'、'.join(dict.fromkeys(lock_tags))}），请统一绑定在【资产绑定】中"
+            )
+
     asset_block = _extract_block(text, "【资产绑定】", ("【镜头正文】", "【声音与底线】"))
     asset_lines = 0
     asset_tag_count = 0
     asset_raw_lines: list[str] = []
+    untagged_asset_lines: list[tuple[int, str]] = []
+    compact_visual_counts: dict[str, int] = {}
     if asset_block:
         for line_no, raw_line in enumerate(asset_block.splitlines(), 1):
             line = raw_line.strip()
             if not line:
                 continue
             asset_raw_lines.append(line)
+            if ASSET_SUBHEADING_RE.match(line):
+                continue
             tags = ASSET_TAG_RE.findall(line)
             if not tags:
+                untagged_asset_lines.append((line_no, line))
                 continue
             asset_lines += 1
             asset_tag_count += len(tags)
+            for vt in (t for t in tags if not VOICE_ASSET_RE.search(t)):
+                compact_visual_counts[vt] = compact_visual_counts.get(vt, 0) + 1
             if NUMERIC_ASSET_RE.search(line):
                 errors.append(f"【资产绑定】第{line_no}行使用了纯数字编号（如@图1），请改为语义化名称：{line}")
             if len(tags) > 2:
@@ -474,6 +559,19 @@ def lint_compact_prompt_text(
                 if len(voice_tags) != 1:
                     errors.append(
                         f"【资产绑定】第{line_no}行包含多项同类型资产，须每主体独占一行（仅允许同一角色同行带人物资产+音色资产）：{line}"
+                    )
+        if asset_tag_count > 0 and untagged_asset_lines:
+            for line_no, line in untagged_asset_lines:
+                errors.append(
+                    f"【资产绑定】第{line_no}行条目缺少语义化 @ 资产绑定（如（@名称图））；"
+                    f"多模态模式下所有列入【资产绑定】的场景、角色、道具与参考帧均须带 @：{line}"
+                )
+        if not allow_shared_asset:
+            for tag, count in compact_visual_counts.items():
+                if count >= 2:
+                    errors.append(
+                        f"【资产绑定】有 {count} 条资产共用了同一张参考图（{tag}）；"
+                        "默认须“专图专用”各绑各图，外片参考帧单独占一行（仅用户明确全员共用单图时加 --allow-shared-asset）"
                     )
 
     m_dur = COMPACT_DURATION_RE.search(text)
@@ -548,9 +646,43 @@ def lint_compact_prompt_text(
             )
     for i, shot in enumerate(shots, 1):
         body = "\n".join(shot["lines"])
+        visual_part = body
+        for cut_marker in ("【台词】", "【声音】", "【底线】"):
+            pos = visual_part.find(cut_marker)
+            if pos != -1:
+                visual_part = visual_part[:pos]
+        m_forbid_cam = FORBIDDEN_CAMERA_RE.search(visual_part)
+        if m_forbid_cam:
+            warnings.append(
+                f"第 {i} 镜《{shot['title']}》含高崩坏风险运镜“{m_forbid_cam.group(0)}”，建议改为 45°–120° 弧绕防背面崩脸"
+            )
+        has_static = bool(STATIC_CAMERA_RE.search(visual_part))
+        has_active_move = bool(ACTIVE_CAMERA_MOVE_RE.search(visual_part))
+        if has_static and has_active_move:
+            warnings.append(
+                f"第 {i} 镜《{shot['title']}》同时出现固定机位与主动运镜词，请明确唯一主运镜避免机位指令冲突"
+            )
         if "【台词】" in body:
             dial_block = _extract_block(body, "【台词】", ("【声音】", "【底线】"))
             _check_shot_dialogues(dial_block, i, shot, speaking_characters, errors, warnings)
+
+    has_compact_tail_ref = any(
+        (TAIL_BLOCKING_REF_RE.search(rl) or "参考帧" in rl or "外片" in rl)
+        and not LOCKED_FIRST_FRAME_RE.search(rl)
+        for rl in asset_raw_lines
+    )
+    if has_compact_tail_ref and shots:
+        first_body = "\n".join(shots[0]["lines"])
+        first_visual = first_body
+        for cut_marker in ("【台词】", "【声音】", "【底线】"):
+            pos = first_visual.find(cut_marker)
+            if pos != -1:
+                first_visual = first_visual[:pos]
+        if WIDE_MULTI_SHOT1_RE.search(first_visual) and not STRONG_CUT_SHOT1_RE.search(first_visual):
+            warnings.append(
+                "【资产绑定】挂入外片/尾帧参考图且不作0秒首帧，但第 1 镜仍偏同框中全景（易被模型直接吸附成 0 秒首帧或跳帧）；"
+                "建议 0 秒直接切 75–85mm 局部/单人特写或反打过肩彻底拉开构图，或移除该参考帧"
+            )
 
     if asset_tag_count > 0 and speaking_characters:
         all_voice_tags = [t for t in ASSET_TAG_RE.findall(asset_block) if VOICE_ASSET_RE.search(t)]
@@ -613,7 +745,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--dialogue", action="append", default=[], help="Required verbatim dialogue line (repeatable).")
     parser.add_argument("--allow-bgm", action="store_true", help="Allow music/BGM cues when explicitly requested.")
     parser.add_argument("--relative", action="store_true", help="Allow relative headings without explicit timestamps.")
-    parser.add_argument("--compact", action="store_true", help="Validate Compact Patch Mode (3-6s short cutaway/bridge).")
+    parser.add_argument("--compact", action="store_true", help="Validate Compact Patch Mode (3-8s external-footage short cutaway/bridge).")
+    parser.add_argument("--allow-shared-asset", action="store_true", help="Allow multiple characters/scenes to share one visual @asset image when explicitly requested.")
     args = parser.parse_args(argv)
 
     if args.prompt_file == "-":
@@ -628,6 +761,7 @@ def main(argv: list[str] | None = None) -> int:
         required_dialogues=args.dialogue,
         allow_bgm=args.allow_bgm,
         relative_timing=args.relative,
+        allow_shared_asset=args.allow_shared_asset,
     )
     print(json.dumps(result, ensure_ascii=False, indent=2))
     return 0 if result["ok"] else 1

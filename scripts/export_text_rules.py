@@ -45,6 +45,7 @@ EXPORTS = {
         'references/shot-rhythm-planning.md',
         'references/emotion-performance-design.md',
         'references/drama-staging-library.md',
+        'references/character-entrance-guide.md',
         'references/microexpression-cues.md',
         'references/performance-camera-methods.md',
         f'{SPECIALTY_ROOT}/director-handoff/guide.md',

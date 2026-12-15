@@ -182,7 +182,9 @@ class InstructionContracts(unittest.TestCase):
         template = (ROOT / 'references/video-prompt-template.txt').read_text(encoding='utf-8')
         global_part, timeline = template.split('━━━━━━━━━━ 逐镜时间轴 ━━━━━━━━━━', 1)
         self.assertEqual(hashlib.sha256(global_part.encode()).hexdigest(),
-                         '333a8d7f29afabba4c19574abe4d549f05cd287149589730427dcd7a2e6a6064')
+                         'c6061fcb6700c3ddcd3deee900f685a9510992c2fb653d4f54e1fc04d8500378')
+        self.assertIn('无出镜戏份的闲置角色不列入', global_part)
+        self.assertIn('不作0秒首帧', global_part)
         self.assertIn('无背景音乐，无配乐', global_part)
         self.assertIn('语义化名称标注', global_part)
         self.assertIn('每个角色独占一行', global_part)

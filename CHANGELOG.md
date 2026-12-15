@@ -1,3 +1,102 @@
+# v9.8.14 — 新增独立「人物首次出场描写与镜头亮相库（ENT-01～ENT-06）」与出场防翻车铁律（2026-12-14）
+
+- 授权记录：`authorization={explicit:true,user_request:"A"}`（确认执行方案 A：新建唯一归属人物出场库并接入剧本与摄影模块单向引用）。
+- **1. 新增唯一归属文档（[`references/character-entrance-guide.md`](references/character-entrance-guide.md)）**：
+  - 建立全题材通用 **6 大角色首次出场类型矩阵（`ENT-01` 颜值氛围型、`ENT-02` 强势冲击/傲娇反差型、`ENT-03` 权谋威压/上位反派型、`ENT-04` 破碎感/绝境弱势方、`ENT-05` 喜剧/捧哏功能配角、`ENT-06` 奇观巨物/高燃二阶段）**；
+  - 沉淀 **4 条 AI 友好型出场防翻车铁律**：① 过遮挡（窗纱/门框/雨幕）必切侧前方拍 45° 侧颜，防穿窗硬怼大背影；② 跟踪引路镜绑定高对比实体导游物替代透明风；③ 引路空镜严禁大段描写画外人物姿态防粉色大象鬼影；④ 明确 15 秒（6–9 镜）/ 30 秒（15–18 镜、单镜≥1.1 秒）防炸卡预算及 6–7 秒电影级开场独立拆抽建议；
+  - 配套 3 句主角亮相落地骨架（引路镜 → 侧前亮脸镜 → 触发眼神镜）。
+- **2. 单向接线与纯文本导出登记（[`references/narrative-event-design.md`](references/narrative-event-design.md)、[`references/modules/camera.md`](references/modules/camera.md)、[`scripts/check_layered_package.py`](scripts/check_layered_package.py)、[`scripts/export_text_rules.py`](scripts/export_text_rules.py)）**：
+  - 在剧本层与摄影层补齐单向引用（严守唯一归属、不建第二套默认）；同步纳入 `check_layered_package.py` 链接巡检与 `export_text_rules.py` 导出清单。
+- **版本同步与验证**：升级版本元数据至 `v9.8.14`（`SKILL.md`、`scripts/workflow.py`、`版本信息.json`、`README-先看.md`），备份原 `v9.8.13` 受改动文件至 `_archive/backup-v9.8.13`；运行 `check_layered_package.py`（0 报错）与全量 Python 自动化单测（208/208 全部通过；结构与契约校验不等同实际视频成片验收）。
+
+# v9.8.13 — 类型级扩容「甜宠／暧昧推拉」大类型、通用戏路原型、微动态去站桩与氛围／切镜防坑升级（2026-12-10）
+
+- 授权记录：`authorization={explicit:true,user_request:"弄一下电话调整看看"}`（承接类型级扩容架构确认：“n你新增应该是添加类型不是单纯加一个情况呀”）。
+- **1. 题材类型矩阵正式扩容（[`SKILL.md`](SKILL.md)、[`references/creation-preparation.md`](references/creation-preparation.md)）**：
+  - 正式新增第 7 大题材类型**「甜宠 / 暧昧推拉 / 情感拉扯（古偶・现偶・仙侠通用）」**，明晰其氛围前奏、距离渐进、克制反差与严守人设底色规范；同步强化「喜剧 / 轻喜剧」类型锚点（慢静氛围 ⇄ 突发破局反差、配角现场捧哏、独立破防特写＋干净收尾全景）。
+- **2. 文戏调度库按戏路类型扩容＋双边纪律（[`references/drama-staging-library.md`](references/drama-staging-library.md)）**：
+  - 新增 4 类全题材通用情感推拉与轻喜反差原型：`DRM-11` 安全线试探与克制越界、`DRM-12` 口是心非与纯情破防、`DRM-13` 主角交锋＋配角现场捧哏、`DRM-14` 静谧氛围 ⇄ 突发闯入骤破（不绑死单一剧集物件）；
+  - 黄金纪律由 3 条扩至 5 条，确立**「微动态去站桩，克制不过度（每镜限 1 条自然连贯小动态，既不站桩也不堆成多动症小品）」**与**「严守角色人设底线（禁为硬造撩感塞油腻轻浮拉扯）」**。
+- **3. 开场多层氛围铺陈与全场环境联动（[`references/scene-space-design.md`](references/scene-space-design.md)）**：
+  - 规定含氛围需求的新场景优先用 3.5–5 秒由外及内多层感官铺陈立住空气与温度，且冲突瞬间须让既有风、光斑、烟纱或遮挡物产生物理联动，杜绝中后段真空摄影棚感。
+- **4. AI 分镜切镜 4 条通用防翻车底线与剧本口径对齐（[`references/modules/camera.md`](references/modules/camera.md)、[`references/narrative-event-design.md`](references/narrative-event-design.md)）**：
+  - 沉淀实片拉片验证的 4 条通用防翻车红线（多人物室内戏先建场再怼脸、禁同轴同人连切跳剪、禁连贯小动作半截硬切与打量裁头拍无头躯干、禁单镜任务过载逼出废切镜）；同步在 `narrative-event-design.md` 收紧“以手演戏”克制上限与人设保护口径，消除模块间冲突。
+- **版本同步与验证**：升级版本元数据至 `v9.8.13`（`SKILL.md`、`scripts/workflow.py`、`版本信息.json`、`README-先看.md`），备份原 `v9.8.12` 受改动文件至 `_archive/backup-v9.8.12`；运行 `check_layered_package.py`（0 报错）与全量 Python 自动化单测（208/208 全部通过；结构与契约校验不等同实际视频成片验收）。
+
+# v9.8.12 — 剧本模块新增「漫剧剧本精修与视听锚点」6 条实战法则（2026-12-10）
+
+- 授权记录：`authorization={explicit:true,user_request:"现在这样子，给skill的剧本 模块优化一下，然后我们手动调整一遍我们的剧本"}`。
+- **1. 剧本模块核心升级（[`references/narrative-event-design.md`](references/narrative-event-design.md)）**：
+  - 在「漫剧钩子与爽感张力」下新增唯一归属小节**「漫剧剧本精修与视听锚点（解决原稿干薄、文戏干聊与AI大走位穿帮）」**，沉淀 6 条授权内可拍精修法则（意象引路开场钩子、以手演戏潜台词微动作、漫剧可视化情绪符号与转场桥、配角捧哏化现场弹幕、防 AI 绕家具穿帮的小幅近身博弈、闪回与冲突的情绪落差加码），严守“不私改既定核心剧情、锁定原台词或结局”的权限边界。
+- **2. 创作准备契约单向接线（[`references/creation-preparation.md`](references/creation-preparation.md)）**：
+  - 在「扩写执行方法」补入第 7 条，明确接到短薄漫剧原稿时先在剧本层补足视听锚点再入分镜/编译，不建第二套默认。
+- **版本同步与验证**：升级版本元数据至 `v9.8.12`（`SKILL.md`、`scripts/workflow.py`、`版本信息.json`、`README-先看.md`），备份原 `v9.8.11` 受改动文件至 `_archive/backup-v9.8.11`；运行 `check_layered_package.py`（0 报错）与全量 Python 自动化单测（208/208 全部通过；结构与契约校验不等同实际视频成片验收）。
+
+# v9.8.11 — 全包 7 处历史规则冲突清零、入口去重瘦身与 `--compact` 质检对齐（2026-12-08）
+
+- 授权记录：`authorization={explicit:true,user_request:"现在审核一下最近的skill 冲突的地方吧 / 不行的地方就给他删掉啊留着干什么"}`。
+- **1. 清理 3 处高危硬冲突**：
+  - **删改旧版“默认每镜六项齐全”残留**（[`references/production-specialties/director-handoff/review.md`](references/production-specialties/director-handoff/review.md)）：统一对齐默认单轨每镜独立 `【声音】` 单段声景，仅显式要求分轨才核对六项 `【音效】`；
+  - **统一“尾帧/站位参考图是否进 `【其他参考素材】`”条件口径**（[`SKILL.md`](SKILL.md)、[`references/modules/assets.md`](references/modules/assets.md)）：需传模型时单列归入 `【其他参考素材】`，若确认仅给助手看站位或为防首帧吸附而不传模型则不列入，消除 v9.8.9 与 v9.8.10 措辞打架；
+  - **修复内置文戏范例自违 2 条摄影红线**（[`examples/sd-single-track-drama-v9.8.txt`](examples/sd-single-track-drama-v9.8.txt)）：镜 2 改为极缓微推将固定机位占比从 60% 降至 **40%**（符合文戏 `≤50%` 上限），镜 5 将复合运镜 `极慢后拉微升` 改为纯净单主运镜 `极慢后拉`。
+- **2. 清理 3 处中危口径打架与脚本盲区**：
+  - **消除“默认极速直写”与旧段“强走部门接力”冲突**（[`SKILL.md`](SKILL.md)、[`references/routing.md`](references/routing.md)）：删掉旧版无条件强制部门接力句，统一明确仅在显式要求可续跑存档工程或 8 站门禁时才启用 `handoff:"departments"`；
+  - **补齐 `lint_prompt.py --compact` 短补镜 3 项预警**（[`scripts/lint_prompt.py`](scripts/lint_prompt.py)、[`references/tool-interface.md`](references/tool-interface.md)、[`tests/test_lint_prompt.py`](tests/test_lint_prompt.py)）：短补镜模式同步支持 `360° 环绕`、同镜“固定机位+主动运镜”冲突以及挂入非锁首帧外片/尾帧参考图时首镜仍偏同框中全景的首帧吸附预警，并补齐自动化单测；
+  - **统一短补镜时长上限口径**（[`references/modules/camera.md`](references/modules/camera.md)）：将残留的 `3–6 秒极短补镜` 统一更新为 `3–8 秒短补镜`。
+- **3. 入口去重瘦身与模板注释同步**（[`SKILL.md`](SKILL.md)、[`references/video-prompt-template.txt`](references/video-prompt-template.txt)）：
+  - 删去 `SKILL.md`「创作决策优先级」中与硬红线第 4 条大段重复的资产绑定复述，回归唯一归属引用；
+  - 同步画幅兜底措辞（仅用户跳过确认且无参考图依据时兜底 16:9）及模板 `【角色设定】`/`【其他参考素材】` 注释。
+- **版本同步与验证**：升级版本元数据至 `v9.8.11`（`SKILL.md`、`scripts/workflow.py`、`版本信息.json`、`README-先看.md`），备份原 `v9.8.10` 受改动文件至 `_archive/backup-v9.8.10`；同步更新 `tests/test_layering.py` 模板指纹与断言，运行 `check_layered_package.py`（0 报错）与全量 Python 自动化单测（208/208 全部通过）及双标杆示范 `lint_prompt.py` 回归通过（本机未装 `node` 且未改 JS 工作台；结构与契约校验不等同实际视频成片验收）。
+
+# v9.8.10 — 发尾帧/站位参考图必问切景别＋防 9:16 实拍尾帧首帧吸附硬铁律与脚本预警＋人物在场/槽位红线（2026-12-08）
+
+- 授权记录：`authorization={explicit:true,user_request:"补完了还是来继续修改skil我记得有让你做修改就我给图片参考的时候你要询问我要不要切景别的啊"}`。
+- **1. 开机与发图前置确认新增「尾帧／站位参考图必问」（[`SKILL.md`](SKILL.md)、[`references/creation-preparation.md`](references/creation-preparation.md)）**：
+  - 凡用户新上传上段尾帧截图或站位参考图（**不受同集已定调不重复追问豁免**），动笔前必须简短确认：① 锁作 0 秒首帧同镜续演 / 仅作模型站位参考并在 0 秒主动切景别（首选切 75–85mm 局部或单人特写）/ 只给助手看站位不进 `【其他参考素材】`；② 是否先对照实图已有持物与同框人数微调剧本，避免重复已做动作或人物消失；
+  - 同步补齐纯文字动作流水账剧本（即便无 `△【特写】` 标签）按题材风格做导演视听重构的硬提醒，禁止一行一镜机械顺拍。
+- **2. 升级跨段首镜防吸附硬铁律与实景防误画纪律（[`references/modules/camera.md`](references/modules/camera.md)、[`references/troubleshooting-and-bridge.md`](references/troubleshooting-and-bridge.md)）**：
+  - 针对 Seedance 多图参考中 9:16/16:9 实拍尾帧权重远高于灰底三视图的实测现象，明确禁止非锁首帧时 0 秒仅做“同人数正面同框＋微拉宽/微偏角”的半档假切镜；要求 0 秒第 1 镜必须直接切入构图零重合的 **75–85mm 局部动作特写（手部/道具/入画动作）、单人近景特写或彻底反角过肩特写**（或角色/场景图已齐时直接移除尾帧参考）；
+  - 在抽卡急救诊断表补入第 12 条（已写“不作0秒首帧”仍被吸附成首帧的根因与双处方），在摄影模块补入实景替代“压抑窄框”防误画门缝与顺人体惯用手排反打机位纪律。
+- **3. 补齐资产人数双底线（[`SKILL.md`](SKILL.md)、[`references/modules/assets.md`](references/modules/assets.md)）**：
+  - 尾帧／站位参考图中已在场的角色在后续镜头须有合理在场交代或退场路径，严禁凭空消失或瞬移换位；仅在视线/台词中被提及而本段无出镜戏份的闲置角色，严禁硬塞进 `【角色设定】` 白占槽位。
+- **4. 升级 `scripts/lint_prompt.py` 首帧吸附风险预警与回归单测（[`scripts/lint_prompt.py`](scripts/lint_prompt.py)、[`references/tool-interface.md`](references/tool-interface.md)、[`tests/test_lint_prompt.py`](tests/test_lint_prompt.py)）**：
+  - 新增 6d 检查：当 `【其他参考素材】` 挂入非锁首帧尾帧/站位参考图、但第 1 镜仍偏同框中全景（未切特写/微距/过肩/反打/单人局部）时，自动输出首帧吸附预警；同步补齐触发预警与 85mm 特写放行回归单测。
+- **版本同步与验证**：升级版本元数据至 `v9.8.10`（`SKILL.md`、`scripts/workflow.py`、`版本信息.json`、`README-先看.md`），备份原 `v9.8.9` 受改动文件至 `_archive/backup-v9.8.9`；运行全量 Python 自动化单测（207/207 通过）与 `check_layered_package.py`（0 报错）回归通过（本机 PATH 未检测到 `node` 且本次未改 JS 工作台；结构与契约校验不等同实际视频成片验收）。
+
+# v9.8.9 — 确立「专图专用、尾帧单列」硬约束＋脚本自动拦截多角色/场景共用同一张参考图（2026-12-07）
+
+- 授权记录：`authorization={explicit:true,user_request:"咋都是用一个图来参考人物就用人物的呗 / 看一下是skill每约束还是什么 / 你看看能不能处理好实在不行就给他分开"}`。
+- **1. 消除规则冲突，确立「专图专用、各归各图」硬约束（[`SKILL.md`](SKILL.md)、[`references/model-delivery.md`](references/model-delivery.md)、[`references/modules/assets.md`](references/modules/assets.md)）**：
+  - 明确区分“单张尾帧/同框截图核对外观与衔接站位”和“平台分角色/分场景/分道具资产库绑定”：用户发来的上段尾帧截图、首帧图或多人同框实图一律单独归入 `【其他参考素材】`；`【场景设定】`、`【角色设定】`、`【道具／武器设定】` 各自绑定专属语义化 `@场景图/@角色图/@道具图`，**严禁拿同一张尾帧/同框图重复套绑给多个不同角色或同时套给场景与角色**（除非用户明确说明“全员共用这一张图”）；
+  - 理顺与旧条文“禁偷绑未提供占位图”的口径冲突：改为禁止凭空编造剧本与实图里不存在的假物件或用旧剧本覆盖实图真实外观，而剧本与实图里已出场的角色/场景/核心道具按标准语义化 `@名称图` 对号入座属于正常分资产绑定。
+- **2. 升级 `scripts/lint_prompt.py` 自动拦截多主体共用同图（[`scripts/lint_prompt.py`](scripts/lint_prompt.py)、[`references/tool-interface.md`](references/tool-interface.md)、[`tests/test_lint_prompt.py`](tests/test_lint_prompt.py)）**：
+  - 完整单轨模式自动硬拦截：`【角色设定】` 多个不同角色共用同一张视觉 `@图`、`【场景设定】` 与 `【角色设定】` 共用同一张视觉 `@图`、以及把 `【其他参考素材】` 里的尾帧图重复套回角色/场景栏；
+  - `--compact` 短补镜模式同步拦截多条资产共用同一张视觉 `@图`；
+  - 新增显式逃生参数 `--allow-shared-asset`（仅用户明确要求全员共用单张图时放行），并补齐自动化回归单测。
+- **版本同步与验证**：升级版本元数据至 `v9.8.9`（`SKILL.md`、`scripts/workflow.py`、`版本信息.json`、`README-先看.md`），备份原 `v9.8.8` 受改动文件至 `_archive/backup-v9.8.8`；运行全量自动化单测与 `check_layered_package.py` 回归通过（结构与契约校验，不等同实际视频成片验收）。
+
+# v9.8.8 — 新增「外片短补镜 / 局部插镜（3–8秒）」固定模板模式＋修复全资产（含道具）强制 `@` 绑定与硬拦截（2026-12-07）
+
+- 授权记录：`authorization={explicit:true,user_request:"可以弄一个提示词格式我还是希望是模板那种的，然后就是提示词所有用到资产以后都要加入@你之前就没有给道具家，你修复一下这个"}`。
+- **1. 新增「外片短补镜 / 局部插镜（3–8秒）」独立路线与固定模板（[`SKILL.md`](SKILL.md)、[`references/troubleshooting-and-bridge.md`](references/troubleshooting-and-bridge.md)、[`references/model-delivery.md`](references/model-delivery.md)）**：
+  - 当原视频素材非自产、只需补 3–8 秒短镜头（替换坏镜 / 两段桥接 / 续尾补镜）时，跳过整集大问卷，改为 3 个极简问题（插在哪儿、补几秒、拍什么/哪句台词），照外片前后截图锁死色温、光向、颗粒与 180° 轴线，优先 85mm 单人特写或手部道具微距遮盖背景差异；
+  - 在 `references/model-delivery.md` 扩充 `短补镜极简直投档（Compact Patch Mode）` 至 3–8 秒，提供可直接套用的结构化固定模板（`【画幅与时长】` + 可选 `【画面锁底】` + `【资产绑定】` + `【镜头正文】` + `【声音与底线】`）。
+- **2. 修复多模态提示词全资产（含道具）强制 `@` 绑定与 0.2 秒硬质检拦截（[`SKILL.md`](SKILL.md)、[`references/model-delivery.md`](references/model-delivery.md)、[`references/video-prompt-template.txt`](references/video-prompt-template.txt)、[`scripts/lint_prompt.py`](scripts/lint_prompt.py)、[`examples/sd-single-track-combat-v9.5.txt`](examples/sd-single-track-combat-v9.5.txt)）**：
+  - 明确规定多模态模式下凡列入 `【场景与资产】`（场景、角色、群体、**道具／武器**、其他参考素材）或短补镜 `【资产绑定】` 的每一项条目均必须带语义化 `@` 资产索引，严禁遗漏道具（若普通物件无对应资产图则不单列进资产栏，直接写入逐镜画面正文，不编造假 `@` 占位图）；
+  - 修复 `scripts/lint_prompt.py` 此前静默跳过无 `@` 条目的漏检：多模态模式下无论完整单轨还是 `--compact` 短补镜，只要资产栏存在任意非标题条目缺少 `@` 即硬报错阻断（纯文生 0 `@` 模式不受影响），同时禁止 `@` 泄漏进 `【画面锁底】`；
+  - 同步补齐内置打斗范例 `examples/sd-single-track-combat-v9.5.txt` 中 `高频电刃长刀（@高频电刃长刀图）` 的缺失 `@` 绑定，并在 `tests/test_lint_prompt.py` 与 `tests/test_layering.py` 补全回归单测。
+- **版本同步与验证**：升级版本元数据至 `v9.8.8`（`SKILL.md`、`scripts/workflow.py`、`版本信息.json`、`README-先看.md`），备份原 `v9.8.7` 受改动文件至 `_archive/backup-v9.8.7`；运行全量自动化单测与 `check_layered_package.py` 回归通过（结构与契约校验，不等同实际视频成片验收）。
+
+# v9.8.7 — 新增「开机前置确认（题材风格化定调＋自带分镜是否参考）」与 6 类题材风格拍法锚点（2026-12-07）
+
+- 授权记录：`authorization={explicit:true,user_request:"继续更改skill，现在我在想一个问题就是skil不会有风格化的内容，比如是做喜剧，玄幻还是恐怖等这种内容，所以我希望的是每一集或者一个剧本你在执行前都主动问我一些问题确定好在做然后就是有时候我给你的剧本她是有自动分镜的你可以问我一下要不要参考机位景别不参考就 你自己重新生成"}`。
+- **1. 新增开机前置确认与 6 类题材风格化拍法速查（[`references/creation-preparation.md`](references/creation-preparation.md)）**：
+  - 规定接到新剧本或开启新一集动笔前，必须先用 2–4 个极简核心问题向用户定调：题材类型与风格化拍法、原剧本自带机位/景别标签参考还是独立重构、制作范围与单段时长及实图资产、画幅与媒介画风（同集已确认定调后的续做不重复啰嗦追问）；
+  - 补齐 **6 大高频题材类型风格化拍法速查锚点**（喜剧/轻喜剧、玄幻/仙侠高燃、恐怖/惊悚压迫、悬疑推理/复仇设局、都市爽剧/打脸文戏、情感/生活年代剧），从景别节奏、光影构图微表演与本类型避坑三维度落地执行语法。
+- **2. 摄影模块补齐「自带分镜标签处理原则」（[`references/modules/camera.md`](references/modules/camera.md)）**：明确当用户选择“不参考原剧本机位景别／全部自己重新设计”时，严禁照抄原剧本 `△【全景】/△【近景】/△【特写】` 标签，仅锁死剧情因果、原台词与实图空间，按所选题材类型风格从零独立重构电影级观看顺序与镜头语言。
+- **3. 入口硬红线与多段锁底接线（[`SKILL.md`](SKILL.md)、[`references/routing.md`](references/routing.md)）**：将「开机先问定调」置入 `SKILL.md` 硬红线第 1 条（升级为五条硬红线），并接入 `routing.md` 整集多段统一锁底前置步骤。
+- **版本同步与验证**：升级版本元数据至 `v9.8.7`（`SKILL.md`、`scripts/workflow.py`、`版本信息.json`、`README-先看.md`），备份原 `v9.8.6` 受改动文件至 `_archive/backup-v9.8.6`；运行全量自动化单测与 `check_layered_package.py` 回归通过（结构与契约校验，不等同实际视频成片验收）。
+
 # v9.8.6 — 补齐上段尾帧作多图参考时的「防中后段构图回弹」硬约束（2026-12-05）
 
 - 授权记录：`authorization={explicit:true,user_request:"不是啊会用尾帧肯定是首帧的内容要一样只是换了给机位景别而已 / skill里面的规则也优化一下"}`（承接 Seedance 2.5 实战复盘：上段带动作尾帧挂入多图参考锚定同一时刻时，因写了“延续原构图”导致模型在中后段多人镜回弹复现上段旧画面）。

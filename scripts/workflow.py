@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 MODES = {'prompt', 'revise', 'grid', 'edit_grid', 'workbench', 'discuss', 'maintain'}
 FEATURES = set(DESIGN) - {'camera'}
 CONTRACT_VERSION = '8.2'
-RULES_VERSION = '9.8.6'
+RULES_VERSION = '9.8.14'
 
 
 def require(ok, message):
